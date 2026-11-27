@@ -8,7 +8,7 @@
     III: "III · Capability plateaus, revenue adequate",
     IV: "IV · Capability plateaus, revenue disappoints"
   };
-  const COL = { I: "#2f6b6b", II: "#b8740a", III: "#4a5a7a", IV: "#620d3c" };
+  const COL = { I: "#4f8a87", II: "#b98330", III: "#6c7a99", IV: "#9a4a70" };
   const HIST = [[2023.5, 8.0], [2024.2, 7.0], [2025.8, 1.7], [2026.2, 2.35], [2026.85, 3.0]];
   let scen = "III";
 
@@ -62,7 +62,7 @@
     function pts(q) { const a = [[2026.85, q.P0]]; for (let y = 1; y <= q.N; y++) { a.push([2026.85 + y - 1, M.price(q, y)]); a.push([2026.85 + y, M.price(q, y)]); } return a; }
     ymax = Math.max(9, ...paths.sel.map(d => d[1]) ) * 1.05;
     const f = frame(el, { W: 420, H: 270, x: [2023, 2026.85 + p.N], y: [0, ymax], m: { l: 40, r: 12, t: 18, b: 34 }, ylabel: "$ per GPU-hour", xticks: [2023, 2025, 2027, 2029, 2031].filter(v => v <= 2026.85 + p.N), yfmt: v => "$" + v });
-    svg("rect", { x: f.x(2026.85), y: f.m.t, width: f.x(2026.85 + p.N) - f.x(2026.85), height: f.H - f.m.b - f.m.t, fill: "rgba(23,20,19,0.03)" }, f.g);
+    svg("rect", { x: f.x(2026.85), y: f.m.t, width: f.x(2026.85 + p.N) - f.x(2026.85), height: f.H - f.m.b - f.m.t, fill: "rgba(45,41,38,0.03)" }, f.g);
     text(f, f.x(2026.85) + 4, f.m.t + 12, "projection", { "font-size": 11, fill: "var(--ink-60)" });
     keys.forEach(k => line(f, paths[k], { stroke: "var(--ink-15)", "stroke-width": 1.5 }));
     const sel = line(f, paths.sel, { stroke: "var(--wine)", "stroke-width": 3 });
@@ -81,7 +81,7 @@
     // under-water shading
     for (let t = 0; t < tmax; t++) {
       const b0 = r.bal[t][1], c0 = r.coll[t][1];
-      if (b0 > c0 && t >= 0) svg("rect", { x: f.x(t), y: f.m.t, width: f.x(t + 1) - f.x(t), height: f.H - f.m.b - f.m.t, fill: "rgba(163,40,45,0.10)" }, f.g);
+      if (b0 > c0 && t >= 0) svg("rect", { x: f.x(t), y: f.m.t, width: f.x(t + 1) - f.x(t), height: f.H - f.m.b - f.m.t, fill: "rgba(194,91,91,0.10)" }, f.g);
     }
     const lb = line(f, r.bal, { stroke: "var(--slate)", "stroke-width": 2.5 });
     const lc = line(f, r.coll, { stroke: "var(--teal)", "stroke-width": 3 });
@@ -109,7 +109,7 @@
 
   function path(p, r) {
     const yr3 = M.price(p, 3);
-    let t = `<div class="h">What this setting implies</div>`;
+    let t = `<div class="h">What your settings mean</div>`;
     t += scen ? `<b>${NAMES[scen]}.</b> ` : `<b>Custom price path.</b> `;
     t += `Rent starts at $${num(p.P0, 2)} an hour and is about <b>$${num(yr3, 2)} (₹${num(yr3 * fx.INR)})</b> in year 3. `;
     t += `<b>Owner:</b> ${r.npv >= 0 ? `the GPU repays its price with ${pct(r.npvPct)} to spare in present-value terms.` : `the GPU loses <b>${pct(-r.npvPct)}</b> of its price in present-value terms.`} It needs a first-year rent of <b>$${num(r.beP0, 2)}</b> to break even. `;

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shelf Life, Script and Silicon · Takshashila</title>
-<meta name="description" content="Three narrow questions on the cost of building and running AI models in India, and who carries the risk if the AI investment cycle turns. Interactive models with sourced data.">
+<title>India in the AI Investment Cycle · Takshashila</title>
+<meta name="description" content="Research questions on the economics and geopolitics of AI for India: model costs, Indian scripts, GPU risk, open weights, distillation and a bubble-burst simulation. Interactive, with sourced data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=5">
+<link rel="stylesheet" href="assets/css/app.css?v=13">
 </head>
 <body>
 
@@ -16,8 +16,8 @@
   <canvas id="mast-canvas" aria-hidden="true"></canvas>
   <div class="inner">
     <div class="brand"><span class="dot"></span>Takshashila Institution · High-Tech Geopolitics Programme</div>
-    <h1>Shelf Life, Script <span>and</span> Silicon</h1>
-    <p class="sub">Three questions on what it costs to build and run AI models in India, who pays, and who carries the risk if the AI investment cycle turns.</p>
+    <h1>India in the <span>AI Investment Cycle</span></h1>
+    <p class="sub">Research questions on the economics and geopolitics of AI for India, with models you can adjust and simulations you can run.</p>
     <p class="byline">Arindam Goswami · Interactive edition, November 2026 · Companion to <a href="https://takshashila.org.in/content/publications/20260708-ai-investment-cycle.html" target="_blank" rel="noopener">The AI Investment Cycle</a> (Takshashila Discussion Document 2026-21)</p>
   </div>
 </header>
@@ -28,9 +28,12 @@
     <button class="tab-btn" role="tab" data-tab="shelf"><span class="n">1</span>Shelf life</button>
     <button class="tab-btn" role="tab" data-tab="script"><span class="n">2</span>Script premium</button>
     <button class="tab-btn" role="tab" data-tab="silicon"><span class="n">3</span>Silicon risk</button>
-    <button class="tab-btn" role="tab" data-tab="pathways"><span class="n">4</span>Pathways simulator</button>
-    <button class="tab-btn" role="tab" data-tab="recs"><span class="n">5</span>Recommendations</button>
-    <button class="tab-btn" role="tab" data-tab="method"><span class="n">6</span>Method and data</button>
+    <button class="tab-btn" role="tab" data-tab="openw"><span class="n">4</span>Open weights</button>
+    <button class="tab-btn" role="tab" data-tab="distil"><span class="n">5</span>Distillation</button>
+    <button class="tab-btn" role="tab" data-tab="pathways"><span class="n">6</span>Cycle simulator</button>
+    <button class="tab-btn" role="tab" data-tab="burst"><span class="n">7</span>After the burst</button>
+    <button class="tab-btn" role="tab" data-tab="recs"><span class="n">8</span>Recommendations</button>
+    <button class="tab-btn" role="tab" data-tab="method"><span class="n">9</span>Method and data</button>
   </div>
   <div class="progress"></div>
 </nav>
@@ -43,11 +46,11 @@
 <section class="tab" id="overview" role="tabpanel">
   <div class="band">
     <div class="wrap">
-      <div class="kicker">What this dashboard asks</div>
-      <h2 class="h-q">Three narrow questions about money in the AI pipeline, each worked through with a model you can adjust</h2>
-      <p class="lede" style="margin-top:18px">Four American companies plan to spend about $730 billion on AI infrastructure in 2026. AI revenue is growing quickly, but from a much smaller base. Goswami (2026) describes this as investment running ahead of revenue, and identifies the speed at which AI is adopted as the variable that decides whether it pays off. This dashboard takes three specific decisions that Indian institutions face now and asks what that cycle means for each.</p>
+      <div class="kicker">Research questions</div>
+      <h2 class="h-q">What the AI investment cycle means for India, one question at a time</h2>
+      <p class="lede" style="margin-top:18px">Four American companies plan to spend about $730 billion on AI infrastructure in 2026, while AI revenue grows quickly from a much smaller base. Goswami (2026) describes this as investment running ahead of revenue, and identifies the speed at which AI is adopted as the variable that decides whether it pays off. The questions below take decisions that Indian institutions face now, about money and about power, and answer them with public data and models you can change.</p>
 
-      <div class="grid g3" style="margin-top:32px">
+      <div class="qgrid" style="margin-top:32px">
         <a class="card qcard" href="#shelf" data-go="shelf">
           <div class="qn">QUESTION 1 · SHELF LIFE</div>
           <h3>How long does a trained model hold its price, and how much must it earn in that time to repay its training run?</h3>
@@ -57,7 +60,7 @@
         </a>
         <a class="card qcard" href="#script" data-go="script">
           <div class="qn">QUESTION 2 · SCRIPT PREMIUM</div>
-          <h3>How much more does the same question cost in Telugu, Tamil or Hindi, and when does adapting an open-weight model pay?</h3>
+          <h3>How much more does the same question cost in Telugu or Tamil, and when does adapting an open-weight model pay?</h3>
           <svg class="mini" id="mini2" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"></svg>
           <p class="small muted">A Telugu question takes about 6 times the tokens of the same question in English. Telugu users pay today what English users paid about <b data-v="q2.lag"></b> months ago.</p>
           <span class="go">Open the model →</span>
@@ -69,27 +72,48 @@
           <p class="small muted">Indian users who rent GPU-hours gain from a correction. Owners who bought GPUs with debt at 2026 prices, and their lenders, carry the loss.</p>
           <span class="go">Open the model →</span>
         </a>
+        <a class="card qcard" href="#openw" data-go="openw">
+          <div class="qn">QUESTION 4 · OPEN WEIGHTS</div>
+          <h3>If Indian builders could not use Chinese open weights, how far behind the frontier would they fall, and what if publishers stopped releasing?</h3>
+          <svg class="mini" id="mini4" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="small muted">The nine strongest open-weight models in Epoch's May 2026 ranking were all Chinese. Excluding them costs about <b data-v="q4.pen"></b> months of capability.</p>
+          <span class="go">Open the model →</span>
+        </a>
+        <a class="card qcard" href="#distil" data-go="distil">
+          <div class="qn">QUESTION 5 · DISTILLATION</div>
+          <h3>What does it cost to copy a frontier model's skills through its API, and why do chip export controls not reach it?</h3>
+          <svg class="mini" id="mini5" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="small muted">The campaigns Anthropic reported in February 2026 would have cost about <b data-v="q5.cost"></b>: about <b data-v="q5.ratio"></b> of a frontier training run.</p>
+          <span class="go">Open the model →</span>
+        </a>
+        <a class="card qcard sim" href="#burst" data-go="burst">
+          <div class="qn"><span class="tag">SIMULATION</span> AFTER THE BURST</div>
+          <h3>If the AI bubble bursts, how do losses travel through the financing web, and what can India and the world build afterwards?</h3>
+          <svg class="mini" id="mini6" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="small muted">Set off a shock and watch defaults move from labs to data-centre builders to lenders, then compare the alternatives that open up.</p>
+          <span class="go">Run the simulation →</span>
+        </a>
       </div>
       <div class="card deep" style="margin-top:24px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; justify-content:space-between">
-        <div style="max-width:780px"><strong>Then run the whole cycle forward.</strong> The Pathways simulator links the three questions to a stock-and-flow model of the investment cycle, built on the causal loops in Goswami (2026). Set adoption speed, capability growth and circular financing, press Run, and read what each pathway means for Indian users, owners and lenders.</div>
-        <button class="btn" data-go="pathways">Open the simulator →</button>
+        <div style="max-width:780px"><strong>Before the burst: the cycle simulator.</strong> A stock-and-flow model of the investment cycle, built on the causal loops in Goswami (2026), runs quarter by quarter to 2032. Set adoption speed and capability growth, press Run, and read what the pathway means for Indian users and lenders.</div>
+        <button class="btn" data-go="pathways">Open the cycle simulator →</button>
       </div>
     </div>
   </div>
 
   <div class="band deep">
     <div class="wrap">
-      <div class="kicker">The setting, in eight numbers</div>
+      <div class="kicker">Where things stand</div>
       <h2 class="h2">Where the cycle stands in late 2026</h2>
       <div class="grid g4" style="margin-top:20px">
         <div class="stat" data-count="730"><div class="v">$<span class="num">0</span><small>bn</small></div><div class="l">2026 capital spending guidance of Microsoft, Alphabet, Amazon and Meta, after Q3 earnings</div><div class="s"><span data-cite="capex">YieldTheory tracker</span></div></div>
         <div class="stat" data-count="81"><div class="v">$<span class="num">0</span><small>bn</small></div><div class="l">Anthropic's annualised revenue run rate at 31 October 2026, up from about $10bn of revenue in all of 2025</div><div class="s"><span data-cite="anthS1">amended S-1</span> · <span data-cite="cnbcAnth">CNBC</span></div></div>
         <div class="stat" data-count="3.5" data-dec="1"><div class="v"><span class="num">0</span><small>× a year</small></div><div class="l">Growth in the cost of the largest training runs since 2020. Training compute grows 5× a year.</div><div class="s"><span data-cite="epochTrends">Epoch AI</span></div></div>
         <div class="stat" data-count="4"><div class="v"><span class="num">0</span><small>months</small></div><div class="l">Average lag of the best open-weight model behind the best closed model in 2026</div><div class="s"><span data-cite="epochGap">Epoch AI</span></div></div>
-        <div class="stat" data-count="10"><div class="v">5–<span class="num">0</span><small>× a year</small></div><div class="l">Fall in the cost of reaching a fixed level of capability</div><div class="s"><span data-cite="epochBurden">Epoch AI</span></div></div>
+        <div class="stat" data-count="9"><div class="v"><span class="num">0</span><small>of top 10</small></div><div class="l">Strongest open-weight models in Epoch's May 2026 ranking that are Chinese. The tenth is OpenAI's gpt-oss-120b.</div><div class="s"><span data-cite="epochGap">Epoch AI</span></div></div>
+        <div class="stat" data-count="16"><div class="v"><span class="num">0</span><small>m+</small></div><div class="l">Exchanges with Claude that Anthropic says DeepSeek, Moonshot and MiniMax drew through about 24,000 fraudulent accounts</div><div class="s"><span data-cite="anthDistill">TechCrunch</span></div></div>
         <div class="stat" data-count="6.0" data-dec="1"><div class="v"><span class="num">0</span><small>×</small></div><div class="l">Tokens a Telugu question needs compared with the same question in English, averaged over four model families</div><div class="s"><span data-cite="indicdb">IndicDBBench</span></div></div>
-        <div class="stat" data-count="65"><div class="v">₹<span class="num">0</span><small>/ hour</small></div><div class="l">Average price an IndiaAI Mission user pays for a GPU-hour (₹92 for an H100)</div><div class="s"><span data-cite="indiaRate">Lok Sabha reply</span></div></div>
-        <div class="stat" data-count="1.02" data-dec="2"><div class="v">$<span class="num">0</span><small>bn</small></div><div class="l">External debt of Yotta, India's largest GPU cloud, in March 2026, plus $412m owed to suppliers</div><div class="s"><span data-cite="yottaDebt">Crisil, via Dealroom</span></div></div>
+        <div class="stat" data-count="27"><div class="v">$<span class="num">0</span><small>bn</small></div><div class="l">Bonds sold by the Hyperion SPV that finances Meta's data centre, held off Meta's balance sheet</div><div class="s"><span data-cite="aiDebt">Bloomberg, via Naked Capitalism</span></div></div>
       </div>
     </div>
   </div>
@@ -97,27 +121,47 @@
   <div class="band">
     <div class="wrap">
       <div class="kicker">How the questions connect</div>
-      <h2 class="h2">Each question belongs to a different stage of the pipeline</h2>
-      <p class="lede">Money enters at the left and moves through three stages. The dots show the direction of spending. Hover over a stage to see which question it raises and why the three answers depend on each other.</p>
-      <svg id="pipe" class="pipe-svg" viewBox="0 0 1200 330" style="margin-top:18px" role="img" aria-label="Pipeline diagram: capital flows to pretraining, then adaptation, then serving; each stage is linked to one of the three questions"></svg>
-      <div class="grid g3" style="margin-top:12px">
-        <div class="note wine"><strong>Q1 → Q2.</strong> If a trained model's premium lasts only months, an Indian model cannot repay its training cost by selling capability. Its case must rest on something open models do not supply. Efficient handling of Indian scripts is one candidate, which Q2 measures.</div>
-        <div class="note"><strong>Q2 → Q3.</strong> If adapting and self-hosting is cheaper for high-volume Indian-language services, those services need GPU-hours. Whether to rent or own those GPU-hours, and on what terms, is a question about price risk, which Q3 measures.</div>
-        <div class="note teal"><strong>Q3 → Q1.</strong> A correction lowers the price of compute and the cost of following the frontier. It also lowers the value of every model trained at 2026 prices. The simulator runs all three together.</div>
+      <h2 class="h2">Money flows one way through the pipeline, and capability leaks back the other</h2>
+      <p class="lede">Money enters at the left and moves to the right. Capability also leaks backwards and sideways: through published weights, and through APIs that rivals can copy from. Hover over a question to see where it belongs; click to open it.</p>
+      <svg id="pipe" class="pipe-svg" viewBox="0 0 1200 400" style="margin-top:18px" role="img" aria-label="Pipeline diagram linking capital, pretraining, open weights, adaptation and serving to the research questions"></svg>
+      <div class="grid g2" style="margin-top:12px">
+        <div class="note wine"><strong>From shelf life to scripts.</strong> If a trained model's premium lasts only months, an Indian model cannot repay its training cost by selling general capability. Its case rests on something open models do not supply. Efficient handling of Indian scripts is one candidate, which Question 2 measures.</div>
+        <div class="note"><strong>From scripts to open weights.</strong> Adapting a model for Indian languages starts from someone's open weights. Question 4 asks whose, and what happens if a source closes.</div>
+        <div class="note teal"><strong>From open weights to distillation.</strong> Chinese open models lead partly because their makers can learn from frontier APIs. Question 5 prices that copying, and shows why chip controls miss it.</div>
+        <div class="note"><strong>From silicon risk to the burst.</strong> Question 3 looks at a single GPU and its lender. The burst simulation follows the losses across the whole financing web, and asks what India could build from what is left.</div>
       </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="kicker">Chips, software and money</div>
+      <h2 class="h2">Faster chips and smarter software make AI cheaper every year, and that drives everything else here</h2>
+      <p class="lede">Two separate engines push the cost of AI down. Chips do more computing for each dollar (<span data-cite="epochGPU">Epoch</span>), and better training methods need less computing for the same result (<span data-cite="hoAlgo">Ho et al.</span>). Together they explain why a model's price falls so fast (Questions 1 and 2), why last year's GPUs rent for less (Question 3), and why export controls, which act only on chips, cannot hold back the software side (Questions 4 and 5). Move the sliders to see how the two combine.</p>
+      <div class="lab" style="margin-top:20px">
+        <div class="lab-head"><div class="t">Try it: how hardware and software gains add up</div></div>
+        <div class="engine-grid" style="padding:18px 20px">
+          <div><div class="controls" id="eng-ctl" style="padding:0;border:0;background:none"></div></div>
+          <div><div class="readouts" id="eng-ro"></div><svg id="eng-chart" aria-label="Cost of a fixed capability over time from hardware gains, software gains and both"></svg><div class="pathway" id="eng-path"></div></div>
+        </div>
+      </div>
+      <h3 class="h2" style="margin-top:36px">How chips, rules, models and money have moved together</h3>
+      <p class="lede">Nvidia now brings out a new data-centre chip about once a year (<span data-cite="nvRoadmap">Tom's Hardware</span>). Export rules, model releases and financing deals have followed each other closely. The bottom row shows the life of a GPU bought in late 2026: it earns most of its money in its first three years or so, while the next two chip generations arrive, but stays on the books for six. Hover over a dot for details, or press replay.</p>
+      <div class="card flat" style="margin-top:14px; padding:14px 10px 6px"><svg id="lc" class="lc" aria-label="Timeline of chip generations, export controls, model releases, financing events and Indian milestones, 2022 to 2032"></svg>
+      <div style="padding:0 10px 8px"><button class="chip" id="lc-play" type="button">▶ Replay the timeline</button></div></div>
     </div>
   </div>
 
   <div class="band deep">
     <div class="wrap">
       <div class="kicker">Does slower scaling change the arithmetic?</div>
-      <h2 class="h2">The scaling debate, and why these models do not depend on settling it</h2>
+      <h2 class="h2">People disagree about whether scaling is slowing. Here's why our answers hold either way</h2>
       <div class="grid g2" style="margin-top:14px">
         <div class="card flat">
           <h3>Evidence that returns from larger pretraining runs are falling</h3>
           <ul class="clean small">
-            <li>In late 2024, OpenAI, Google and Anthropic were reported to be getting smaller gains from larger pretraining runs, and to be shifting effort to post-training and to computation at answer time. <span data-cite="tc24">TechCrunch</span></li>
-            <li>Sara Hooker argues that the link between more compute and better performance is weakening: smaller models now match models many times their size, and gains come from data quality and training methods. <span data-cite="hooker">SSRN</span></li>
+            <li>In late 2024, the leading labs were reported to be getting smaller gains from larger pretraining runs, and to be shifting effort to post-training and to computation at answer time. <span data-cite="tc24">TechCrunch</span></li>
+            <li>Sara Hooker argues that the link between more compute and better performance is weakening, as smaller models now match models many times their size. <span data-cite="hooker">SSRN</span></li>
             <li>Gains from reinforcement learning follow a curve that flattens: a 400,000 GPU-hour study fits them with an S-shaped function. <span data-cite="scaleRL">arXiv</span></li>
           </ul>
         </div>
@@ -125,14 +169,14 @@
           <h3>Evidence that spending on scale continues</h3>
           <ul class="clean small">
             <li>Training compute for the largest runs still grows about 5× a year, and their cost about 3.5× a year (data to November 2026). <span data-cite="epochTrends">Epoch AI</span></li>
+            <li>The best capability score has risen about 15.5 points a year since April 2024, almost twice the earlier pace. <span data-cite="epochPace">Epoch AI</span></li>
             <li>Four hyperscalers guide to about $730bn of capital spending in 2026, and two have signalled higher spending in 2027. <span data-cite="capex">tracker</span></li>
-            <li>Anthropic's revenue run rate grew about sevenfold in the year to July 2026. <span data-cite="cnbcAnth">CNBC</span></li>
           </ul>
         </div>
       </div>
       <div class="answer" style="margin-top:22px">
-        <div class="lbl">How this dashboard handles it</div>
-        <p>None of the three models assumes that scaling continues or stops. They use two quantities measured directly: how fast the price of a fixed capability falls, and how long open-weight models take to match closed ones. If scaling slows, each new run buys a smaller capability gain while its cost keeps rising about 3.5× a year. That raises the revenue a run must earn, which the Shelf life model shows.</p>
+        <div class="lbl">How we deal with it</div>
+        <p>None of the models assumes that scaling continues or stops. They use quantities measured directly: how fast the price of a fixed capability falls, how long open-weight models take to catch up, and how many capability points the frontier gains a year. A plateau shows up as a lower pace in Questions 1 and 4, and as lower capability growth in the simulators. You can set it yourself.</p>
       </div>
     </div>
   </div>
@@ -140,15 +184,15 @@
   <div class="band">
     <div class="wrap narrow">
       <div class="kicker">How to read and use this dashboard</div>
-      <h2 class="h2">Seven tabs, one pattern</h2>
+      <h2 class="h2">What you'll find on each tab</h2>
       <ol class="steps">
-        <li><strong>Question and short answer.</strong> Each of tabs 1 to 3 opens with one question and the answer in three or four sentences, before any detail.</li>
-        <li><strong>How the calculation works.</strong> A step-by-step explanation in plain language, then the formula. Hover over a symbol in a formula to see what it stands for.</li>
-        <li><strong>The lab panel.</strong> Controls on the left, charts on the right. Every chart and number on the panel recalculates as you move a slider. Preset buttons load a worked example.</li>
-        <li><strong>"What this setting implies".</strong> The dashed box under each chart rewrites itself in words after every change, so you can read the result without decoding the chart.</li>
-        <li><strong>Sources at the point of use.</strong> Each figure links to its source. The letter after the link grades the source: <span class="g g-A">A</span> primary or peer-reviewed, <span class="g g-B">B</span> reputable secondary or company disclosure, <span class="g g-C">C</span> industry estimate, <span class="g g-own">own</span> our assumption.</li>
-        <li><strong>The simulator</strong> (tab 4) runs the investment cycle quarter by quarter to 2032. Press Run to watch the stocks fill and drain, or Step to go one quarter at a time.</li>
-        <li><strong>Recommendations</strong> (tab 5) shows which finding leads to which recommendation. Method and data (tab 6) lists every equation, assumption and source, with a CSV download.</li>
+        <li><strong>Question and short answer.</strong> The question tabs open with the question and a short answer, before any detail.</li>
+        <li><strong>How we worked it out.</strong> A plain explanation, then the formula itself, built up one step at a time. Press "Next step" to add a piece and read why it is there and where its numbers come from.</li>
+        <li><strong>The lab panel.</strong> Controls on the left, charts on the right. Charts and numbers recalculate as you move a slider. Preset buttons load worked examples.</li>
+        <li><strong>The result in words.</strong> The dashed box under the charts, headed "What your settings mean", rewrites itself in words after every change, so you can read the result without decoding a chart.</li>
+        <li><strong>Sources at the point of use.</strong> Figures link to their sources. The letter after a link grades the source: <span class="g g-A">A</span> primary or peer-reviewed, <span class="g g-B">B</span> reputable secondary or company disclosure, <span class="g g-C">C</span> industry estimate, <span class="g g-own">own</span> our assumption.</li>
+        <li><strong>The simulations.</strong> The cycle simulator runs the investment cycle quarter by quarter to 2032. After the burst sets off a default and follows it through the financing web, round by round.</li>
+        <li><strong>Recommendations</strong> link findings to what should follow from them. Method and data lists the equations and sources, with a CSV download.</li>
       </ol>
       <div style="margin-top:26px"><button class="btn" data-go="shelf">Start with Question 1 →</button></div>
     </div>
@@ -164,7 +208,7 @@
       <div class="kicker">Question 1 · Shelf life</div>
       <h2 class="h-q">How long does a trained model hold its price, and how much must it earn in that time to repay its training run?</h2>
       <div class="answer">
-        <div class="lbl">Short answer</div>
+        <div class="lbl">The short answer</div>
         <p>At Epoch AI's central estimate of how fast the cost of a given capability falls, the price that capability can command halves every <b data-v="q1.half"></b> months. The servers that trained the model are depreciated over five to six years. A frontier lab can repay a $490 million run comfortably: it needs launch-month revenue of about <b data-v="q1.R0"></b>, around <b data-v="q1.anthShare"></b> of Anthropic's current monthly revenue. A model that launches six months behind the frontier has no period in which it is ahead of free alternatives. To repay a ₹440 crore ($50 million) run it would need annualised revenue of about <b data-v="q1.behindINR"></b>, more than the IndiaAI Mission's entire ₹10,372 crore outlay.</p>
       </div>
     </div>
@@ -174,30 +218,18 @@
     <div class="wrap">
       <div class="grid g2" style="align-items:start">
         <div>
-          <div class="kicker">How the calculation works</div>
-          <h3 class="h2">Four steps, in plain language</h3>
+          <div class="kicker">How we worked it out</div>
           <ol class="steps">
             <li><strong>The price of a capability falls every month.</strong> Epoch AI estimates that the cost of reaching a fixed level of capability falls roughly 5 to 10 times a year (<span data-cite="epochBurden">Epoch</span>). At 10 times a year, the price falls about 17% a month and halves in 3.6 months. The fall comes mainly from better training methods, which <span data-cite="gundlach">Gundlach et al.</span> find outpace hardware improvements.</li>
             <li><strong>A model earns a premium only while it is ahead of open-weight models.</strong> In 2026 the best open-weight model has trailed the best closed model by 4 months on average (<span data-cite="epochGap">Epoch</span>). After that, anyone can serve the same capability at close to cost, and the margin falls to a commodity level.</li>
             <li><strong>The lab replaces the model after some months.</strong> Revenue after replacement belongs to the next model and its own training bill.</li>
             <li><strong>Add up the gross profit over the model's life, and set it equal to the training cost.</strong> Solving for the first month's revenue tells you how large a business must be to repay the run.</li>
           </ol>
-          <div class="note" style="margin-top:18px"><strong>An example.</strong> A $490m run (the scale of Grok 4, the largest Epoch has documented, <span data-cite="grok4">source</span>), a 4-month premium window at 60% margin, then 10% margin until replacement at 9 months. The model must bring in about $270m in its first month, falling 17% a month. That is about $3.2bn annualised, roughly 4% of Anthropic's $81bn run rate. More than 90% of the profit arrives in the first four months.</div>
+          <div class="note" style="margin-top:18px"><strong>Here's an example.</strong> A $490m run (the scale of Grok 4, the largest Epoch has documented, <span data-cite="grok4">source</span>), a 4-month premium window at 60% margin, then 10% margin until replacement at 9 months. The model must bring in about $270m in its first month, falling 17% a month. That is about $3.2bn annualised, roughly 4% of Anthropic's $81bn run rate. More than 90% of the profit arrives in the first four months.</div>
         </div>
         <div>
-          <div class="formula">
-            <div class="cap">The shelf-life equation</div>
-            <div class="eq"><span class="v" title="Launch-month revenue needed ($ per month)">R₀</span> <span class="o">=</span> <span class="v" title="Training cost">C</span> <span class="o">÷</span> [ <span class="v" title="Gross margin while ahead of open weights">m</span>·(1 − e<sup>−δW</sup>)/δ <span class="o">+</span> <span class="v" title="Gross margin after open weights match the model">m<sub>c</sub></span>·(e<sup>−δW</sup> − e<sup>−δT</sup>)/δ ]</div>
-            <div class="eq" style="margin-top:6px"><span class="v" title="Monthly rate at which the price of a fixed capability falls">δ</span> <span class="o">=</span> ln(<span class="v" title="Yearly price fall at fixed capability, e.g. 10 means 10× cheaper each year">k</span>) ÷ 12 &nbsp;&nbsp; <span class="v" title="Premium window in months">W</span> <span class="o">=</span> max(0, <span class="v" title="Open-weight lag, months">L</span> − <span class="v" title="Months behind the frontier at launch">b</span>) &nbsp;&nbsp; half-life <span class="o">=</span> ln 2 ÷ δ</div>
-            <dl>
-              <dt>C</dt><dd>Cost of the final training run</dd>
-              <dt>k</dt><dd>How many times cheaper a fixed capability gets each year</dd>
-              <dt>L, b</dt><dd>Open-weight lag; how far behind the frontier the model launches</dd>
-              <dt>T</dt><dd>Months until the lab replaces the model</dd>
-              <dt>m, m<sub>c</sub></dt><dd>Gross margin before and after open weights catch up</dd>
-            </dl>
-          </div>
-          <p class="small muted" style="margin-top:12px">Revenue in month t is R₀·e<sup>−δt</sup>. Each term in the bracket is the area under that curve, multiplied by the margin earned in that period. The equation is our construction <span class="g g-own">own</span>. Its inputs k and L are measured by Epoch <span class="g g-A">A</span>; the margins are assumptions you can change.</p>
+          <div class="fb" data-fb="q1"></div>
+          <p class="small muted" style="margin-top:12px">Revenue in month t is R₀·e<sup>−δt</sup>. The terms in the bracket are areas under that curve, multiplied by the margin earned in that period. The equation is our construction <span class="g g-own">own</span>. Its inputs k and L are measured by Epoch <span class="g g-A">A</span>; the margins are assumptions you can change.</p>
         </div>
       </div>
     </div>
@@ -206,7 +238,7 @@
   <div class="band">
     <div class="wrap">
       <div class="lab" id="q1-lab">
-        <div class="lab-head"><div class="t">Lab panel · Shelf life of a training run</div><div class="presets" id="q1-presets"></div></div>
+        <div class="lab-head"><div class="t">Try it: how much does a training run need to earn?</div><div class="presets" id="q1-presets"></div></div>
         <div class="lab-body">
           <div class="controls" id="q1-ctl"></div>
           <div class="stage">
@@ -225,9 +257,9 @@
     <div class="wrap">
       <div class="grid g2" style="align-items:center">
         <div>
-          <div class="kicker">Two clocks</div>
-          <h3 class="h2">A server is written off over 72 months. The models it trains lose half their price in a few months.</h3>
-          <p>Microsoft and Alphabet depreciate servers over six years, Meta over five and a half, and Amazon has cut some of its servers to five (<span data-cite="depr">source</span>). The ring shows one six-year book life. Each coloured arc is one flagship model generation at the replacement interval you set above. The dark part of each arc is the time before its price halves.</p>
+          <div class="kicker">Chips last years, models last months</div>
+          <h3 class="h2">A server is written off over six years, but the models it trains lose half their price in a few months</h3>
+          <p>Microsoft and Alphabet depreciate servers over six years; Amazon has cut some of its servers to five (<span data-cite="depr">source</span>). The ring shows one six-year book life. A coloured arc is one flagship model generation at the replacement interval you set above. The dark part of each arc is the time before its price halves.</p>
           <p>The comparison shows why the money in pretraining depends on revenue arriving quickly and growing quickly. The next run costs about 3.5 times as much (<span data-cite="epochTrends">Epoch</span>), so revenue has to grow at least that fast for each generation to repay its own run. Anthropic's revenue grew about sevenfold in the year to July 2026. OpenAI's run rate roughly doubled, from about $20bn at the end of 2025 (<span data-cite="goswami26">Goswami 2026</span>) to about $40bn in August 2026 (<span data-cite="cnbcAnth">CNBC</span>).</p>
         </div>
         <div><svg id="q1-ring" viewBox="0 0 420 420" aria-label="Ring diagram of model generations within one six-year server book life"></svg></div>
@@ -238,14 +270,19 @@
   <div class="band">
     <div class="wrap narrow">
       <div class="kicker">What this means for India</div>
-      <h3 class="h2">Judge Indian foundation models by what open-weight models lack</h3>
-      <p>The IndiaAI Mission funds 12 large and 8 small foundation models; BharatGen has been allocated about ₹1,058 crore and Sarvam about ₹247 crore (<span data-cite="medianama">MediaNama</span>). Sarvam released 30-billion and 105-billion parameter models with open weights in early 2026 (<span data-cite="sarvam">source</span>). The shelf-life arithmetic says that a model released months behind the frontier, in a market where open weights arrive within four months, cannot repay its training cost by selling general capability. There are other reasons to train: research capacity, security, and control over what the model handles well. The commercial case rests on the gap between what Indian users need and what open-weight models supply. The clearest measured gap is in Indian scripts, which is Question 2.</p>
-      <details class="more"><summary>Limits of this model</summary><div>
+      <h3 class="h2">Indian models should be judged on what free models can't do</h3>
+      <p>The IndiaAI Mission funds 12 large and 8 small foundation models; BharatGen has been allocated about ₹1,058 crore and Sarvam about ₹247 crore (<span data-cite="medianama">MediaNama</span>). Sarvam released 30-billion and 105-billion parameter models with open weights in early 2026 (<span data-cite="sarvam">source</span>). The shelf-life arithmetic says that a model released months behind the frontier, in a market where open weights arrive within four months, cannot repay its training cost by selling general capability. There are other reasons to train, such as research capacity and national security. The commercial case rests on the gap between what Indian users need and what open-weight models supply. The clearest measured gap is in Indian scripts, which is Question 2.</p>
+      <div class="chipnote"><b>Where chips and software come in.</b> Software does most of the work in this question. The compute needed for a given result halves about every eight months, while chips get only about 1.4 times more computing per dollar each year. That's why a model's price falls much faster than the servers that trained it lose value.</div>
+      <div class="chipnote"><b>Where chips and software come in.</b> A tokenizer is a piece of software. A better one cuts the script premium without any new hardware, which makes it one of the cheapest improvements available to Indian-language services.</div>
+      <div class="chipnote"><b>Where chips and software come in.</b> Nvidia now releases a new data-centre architecture about once a year: Blackwell Ultra in 2025, Vera Rubin in 2026 and Rubin Ultra planned for 2027. Every new generation lowers the rent an older GPU can charge, which is why rents fall 15–35% a year in our scenarios.</div>
+      <div class="chipnote"><b>Where chips and software come in.</b> Open models catch up mainly through software: better training recipes, published papers and distillation. Export controls slow the hardware side of that catch-up, which is why Chinese open models have stayed only months behind despite the chip rules.</div>
+      <div class="chipnote"><b>Where chips and software come in.</b> Distillation turns access to software into capability. It needs a small fraction of the compute that training from scratch does, which weakens the link between chip controls and what a rival lab can build.</div>
+      <details class="more" style="margin-top:16px"><summary>Where this model could be wrong</summary><div>
         <ul class="clean">
-          <li>It covers the commercial case only. Research, security and language capability have value that does not show up as revenue.</li>
+          <li>It covers the commercial case only. Research capacity and security have value that does not show up as revenue.</li>
           <li>Run rates are annualised figures supplied by companies or their investors. They are not audited revenue.</li>
           <li>k is measured for fixed capability. Frontier labs can charge more for their newest tier; a higher premium margin m covers this.</li>
-          <li>The training cost here is the final run. Staff, experiments and data add to it, often by more than the run itself.</li>
+          <li>The training cost here is the final run. Staff and experiments add to it, often by more than the run itself.</li>
         </ul>
       </div></details>
       <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="overview">← Overview</button><button class="btn" data-go="script">Question 2: Script premium →</button></div>
@@ -270,9 +307,9 @@
 
   <div class="band deep">
     <div class="wrap">
-      <div class="kicker">See it</div>
-      <h3 class="h2">One question, seven languages, one tokenizer</h3>
-      <p class="lede">Each block is one token. The counts use the average English question in IndicDBBench (35 tokens under Llama's tokenizer) multiplied by the measured ratio for each language. Choose a tokenizer to see how much the premium depends on the model family.</p>
+      <div class="kicker">Watch the tokens pile up</div>
+      <h3 class="h2">The same question, asked in different Indian languages</h3>
+      <p class="lede">A block is one token. The counts use the average English question in IndicDBBench (35 tokens under Llama's tokenizer) multiplied by the measured ratio for each language. Choose a tokenizer to see how much the premium depends on the model family.</p>
       <div class="seg" id="tok-seg" style="margin:14px 0 6px"></div>
       <div id="tok-rows" class="card flat" style="margin-top:10px"></div>
       <p class="chart-cap">Blocks show token counts from Table 22 of IndicDBBench; the sentences are an illustration in the style of its road-accident questions. The benchmark's questions are text-to-SQL queries over Indian government data.</p>
@@ -284,28 +321,17 @@
       <div class="grid g2" style="align-items:start">
         <div>
           <div class="kicker">How the calculation works</div>
-          <h3 class="h2">Rent or adapt: the cost of each path</h3>
+          <h3 class="h2">What it costs to rent a model, and what it costs to adapt your own</h3>
           <ol class="steps">
             <li><strong>Renting an API.</strong> Monthly cost is queries × tokens per query × the language's token ratio × the price per token. The ratio multiplies the whole bill.</li>
             <li><strong>Adapting an open-weight model.</strong> A one-time cost to extend the tokenizer and fine-tune on Indian-language data, spread over some months, plus GPU-hours to serve it. An adapted tokenizer brings the ratio down; you set how far.</li>
             <li><strong>Serving has a floor.</strong> A service keeps at least two GPUs running for reliability, whatever the traffic. Below a certain volume you pay for idle capacity.</li>
             <li><strong>The break-even volume</strong> is where the two monthly costs are equal. Above it, adapting is cheaper. Because the token ratio multiplies only the API cost, high-ratio languages cross over at lower volumes.</li>
           </ol>
-          <div class="note teal" style="margin-top:18px"><strong>Cost is one input.</strong> A deployer also weighs data residency under the DPDP Act, latency, whether the service must run offline or by voice, the accuracy the task needs, and whether the team can maintain a model. The widget shows the cost side; the presets describe use cases where these other factors point in different directions.</div>
+          <div class="note teal" style="margin-top:18px"><strong>Cost isn't everything.</strong> A deployer also weighs data residency under the DPDP Act, latency, whether the service must run offline or by voice, the accuracy the task needs, and whether the team can maintain a model. The widget shows the cost side; the presets describe use cases where these other factors point in different directions.</div>
         </div>
         <div>
-          <div class="formula">
-            <div class="cap">The rent-or-adapt equations</div>
-            <div class="eq">API <span class="o">=</span> <span class="v" title="Queries per month">Q</span> · <span class="v" title="Tokens per query in English (input plus output)">q</span> · <span class="v" title="Token ratio of the language under the API model's tokenizer">f</span> · <span class="v" title="Price per token, in rupees">p</span></div>
-            <div class="eq">Adapt <span class="o">=</span> max(<span class="v" title="Minimum GPUs kept on">G</span>·730·<span class="v" title="Rupees per GPU-hour">r</span>, Q·q·<span class="v" title="Token ratio after adaptation">f<sub>a</sub></span> ÷ (<span class="v" title="Tokens per second per GPU">τ</span>·3600·<span class="v" title="Utilisation">u</span>) · r) <span class="o">+</span> <span class="v" title="One-time adaptation cost">A</span> ÷ <span class="v" title="Months of amortisation">n</span></div>
-            <div class="eq">Script lag (months) <span class="o">=</span> 12 · ln(f) ÷ ln(<span class="v" title="Yearly price fall">k</span>)</div>
-            <dl>
-              <dt>f</dt><dd>Measured ratio, IndicDBBench Table 22</dd>
-              <dt>f<sub>a</sub></dt><dd>Ratio after adaptation; an assumption, default 1.5</dd>
-              <dt>G·730</dt><dd>GPU-hours a month to keep G GPUs on</dd>
-              <dt>Q*</dt><dd>Break-even: the Q at which API = Adapt</dd>
-            </dl>
-          </div>
+          <div class="fb" data-fb="q2"></div>
           <p class="small muted" style="margin-top:12px">Script lag converts the token premium into time: how many months of price decline it would take for a Telugu query to cost what an English query costs today. The default API price, $1.50 per million tokens blended, is close to the median of 227 models (<span data-cite="benchlm">BenchLM</span>). The GPU rate, ₹92 an hour, is the IndiaAI price for an H100 (<span data-cite="indiaRate">source</span>).</p>
         </div>
       </div>
@@ -315,7 +341,7 @@
   <div class="band deep">
     <div class="wrap">
       <div class="lab" id="q2-lab">
-        <div class="lab-head"><div class="t">Lab panel · Rent an API or adapt an open-weight model</div></div>
+        <div class="lab-head"><div class="t">Try it: should a service rent an API or adapt an open model?</div></div>
         <div class="lab-body wide-ctrl">
           <div class="controls" id="q2-ctl">
             <div class="ctl"><label>Use-case presets</label><div class="presets" id="q2-presets"></div></div>
@@ -334,10 +360,11 @@
   <div class="band">
     <div class="wrap narrow">
       <div class="kicker">What this means for India</div>
-      <h3 class="h2">The script premium is a measurable cost, and public procurement can price it in</h3>
-      <p>Three results follow. First, the premium varies more across model families than across most languages: DeepSeek's tokenizer charges Telugu 3.9 times English, Llama 3.3's 8.7 times. Choosing a model family is therefore a cost decision for Indian-language services, and the ratio can be measured before purchase. Second, the premium travels with accuracy. In IndicDBBench, languages with more tokens per question also had larger accuracy drops (correlation 0.70 across languages), with Telugu 12.8 points below English. Third, Hinglish carries almost no premium (1.35 times), so services where users already mix in English face a different decision from services in Telugu or Tamil.</p>
+      <h3 class="h2">The script premium can be measured, so government buyers can take it into account</h3>
+      <p>The premium varies more across model families than across most languages: DeepSeek's tokenizer charges Telugu 3.9 times English, Llama 3.3's 8.7 times. Choosing a model family is a cost decision for Indian-language services, and the ratio can be measured before purchase. The premium also travels with accuracy. In IndicDBBench, languages with more tokens per question had larger accuracy drops (correlation 0.70 across languages), with Telugu 12.8 points below English.</p>
+      <p>Hinglish carries almost no premium (1.35 times), so services where users already mix in English face a different decision from services in Telugu or Tamil.</p>
       <p>Tokenizers designed for Brahmic scripts exist (<span data-cite="brahmic">BrahmicTokenizer-131K</span>). A shared, openly licensed Indic tokenizer and measured ratios for each scheduled language would let every Indian deployer compare offers on cost per answer in the language they serve.</p>
-      <details class="more"><summary>Limits of this model</summary><div>
+      <details class="more" style="margin-top:16px"><summary>Where this model could be wrong</summary><div>
         <ul class="clean">
           <li>The ratios come from one benchmark of short database questions. Long documents and conversation may have different ratios.</li>
           <li>Closed frontier models use other tokenizers. Newer ones handle Indian scripts better than older ones; measure the model you plan to buy.</li>
@@ -370,7 +397,7 @@
       <div class="grid g2" style="align-items:start">
         <div>
           <div class="kicker">How the calculation works</div>
-          <h3 class="h2">Three positions, one price path</h3>
+          <h3 class="h2">Who comes out ahead when GPU rents move</h3>
           <ol class="steps">
             <li><strong>Choose a price path.</strong> Rental prices for a given GPU fall as newer chips arrive. The H100 went from about $8 an hour in 2023 to about $1.70 in October 2025, then rose to about $3 in late 2026 as demand outran supply (<span data-cite="silicon">Silicon Data</span>, <span data-cite="h100hist">CloudZero</span>). The four scenarios follow the four outcomes in Goswami (2026): capability advancing or plateauing, and revenue arriving or disappointing.</li>
             <li><strong>The owner</strong> earns rent on the hours the GPU is used, minus power and space, for its economic life. Discounting at the loan rate and subtracting the purchase price gives the owner's net present value, and the break-even first-year rent.</li>
@@ -379,17 +406,7 @@
           </ol>
         </div>
         <div>
-          <div class="formula">
-            <div class="cap">The silicon equations</div>
-            <div class="eq">P<sub>y</sub> <span class="o">=</span> <span class="v" title="First-year rental price, $ per GPU-hour">P₀</span>·(1 − <span class="v" title="Yearly fall in rental price">d</span>)<sup>y−1</sup>·(1 − <span class="v" title="One-time fall in year 2: the correction">s</span>)<sup>[y≥2]</sup></div>
-            <div class="eq">NPV <span class="o">=</span> −<span class="v" title="Price of the GPU with its server and network share">K</span> <span class="o">+</span> Σ<sub>y=1..N</sub> 8760·<span class="v" title="Utilisation">u</span>·(P<sub>y</sub> − <span class="v" title="Operating cost per used hour">o</span>) ÷ (1+<span class="v" title="Loan and discount rate">r</span>)<sup>y</sup></div>
-            <div class="eq">Collateral<sub>t</sub> <span class="o">=</span> Σ<sub>y&gt;t</sub> cash<sub>y</sub> ÷ (1+r)<sup>y−t</sup> &nbsp; vs &nbsp; Loan<sub>t</sub> (annuity over <span class="v" title="Loan tenor, years">τ</span>)</div>
-            <dl>
-              <dt>K</dt><dd>$65,000 default. Yotta's $2bn for 20,736 Blackwell Ultra GPUs implies about $96,000 each including buildings <span class="g g-B">B</span>; we exclude the building share <span class="g g-own">own</span></dd>
-              <dt>P₀</dt><dd>$4.00 default for a Blackwell-class GPU <span class="g g-own">own</span>; H100 index about $3 <span class="g g-B">B</span></dd>
-              <dt>o</dt><dd>$0.45 per used hour: about 1.8 kW at ₹8 per kWh, plus colocation <span class="g g-own">own</span></dd>
-            </dl>
-          </div>
+          <div class="fb" data-fb="q3"></div>
         </div>
       </div>
     </div>
@@ -398,7 +415,7 @@
   <div class="band">
     <div class="wrap">
       <div class="lab" id="q3-lab">
-        <div class="lab-head"><div class="t">Lab panel · Owner, lender and buyer under four price paths</div><div class="seg" id="q3-seg"></div></div>
+        <div class="lab-head"><div class="t">Try it: who gains and who loses as rents change?</div><div class="seg" id="q3-seg"></div></div>
         <div class="lab-body wide-ctrl">
           <div class="controls" id="q3-ctl"></div>
           <div class="stage">
@@ -427,10 +444,10 @@
   <div class="band deep">
     <div class="wrap narrow">
       <div class="kicker">What this means for India</div>
-      <h3 class="h2">India's financial exposure to a correction runs through its lenders</h3>
+      <h3 class="h2">If a correction costs India money, it will mostly be through its lenders</h3>
       <p>Goswami (2026) argues that India is exposed to the AI cycle through strategic dependence more than financial loss, because its AI investment is concentrated in applications. This holds for users. It needs one qualification for compute owners. Yotta reported external debt of US$1.02 billion in March 2026, against operating revenue of US$121 million in FY25, and Crisil warned the debt could reach US$1.63 billion by March 2027 without fresh equity (<span data-cite="yottaDebt">source</span>). A state-owned infrastructure lender holds GPUs as security. GPUs lose value faster than the roads and power plants such lenders usually finance.</p>
       <p>The IndiaAI Mission buys GPU-hours through empanelled providers at an average of ₹65 an hour (<span data-cite="indiaRate">source</span>). How those rates move with the market decides who captures a fall in prices: the Mission's users, or the providers.</p>
-      <details class="more"><summary>Limits of this model</summary><div>
+      <details class="more" style="margin-top:16px"><summary>Where this model could be wrong</summary><div>
         <ul class="clean">
           <li>Blackwell-class rental prices in India are not published. P₀ and K are assumptions; the break-even rent is the more robust output.</li>
           <li>Utilisation is set by scenario. Shakti Cloud's utilisation is not public.</li>
@@ -438,7 +455,182 @@
           <li>Rent after the economic life is set to zero. A GPU can keep earning at low rates after that, which would raise collateral value slightly.</li>
         </ul>
       </div></details>
-      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="script">← Question 2</button><button class="btn" data-go="pathways">Pathways simulator →</button></div>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="script">← Question 2</button><button class="btn" data-go="openw">Question 4: Open weights →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     Q4 OPEN WEIGHTS
+     ===================================================================== -->
+<section class="tab" id="openw" role="tabpanel">
+  <div class="band">
+    <div class="wrap">
+      <div class="kicker">Question 4 · Open weights</div>
+      <h2 class="h-q">If Indian builders could not use Chinese open weights, how far behind the frontier would they fall, and what happens if publishers stop releasing?</h2>
+      <div class="answer">
+        <div class="lbl">Short answer</div>
+        <p>In Epoch AI's May 2026 ranking, the nine strongest open-weight models were all Chinese. The best US open model, gpt-oss-120b, scored 10.8 points below Kimi K2.6 on Epoch's capability index, and the best European model 18.4 points below. The frontier has been gaining about 15.5 points a year, so excluding Chinese weights costs Indian builders about <b data-v="q4.pen"></b> months of capability, leaving them about <b data-v="q4.mo"></b> months behind the best closed model. If US publishers also stopped releasing, the gap would reach about <b data-v="q4.frz"></b> months by mid-2028. Chinese models also lead in use: Qwen passed Llama in cumulative downloads in September 2025 (<span data-cite="atom">ATOM Report</span>).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <div class="kicker">Who makes the best open models</div>
+          <h3 class="h2">The strongest open-weight models in May 2026</h3>
+          <p class="small muted">Epoch Capabilities Index (ECI) combines many benchmarks into one score. Bars are coloured by the developer's country. The dashed line is the best closed model, GPT-5.5 Pro. Source: <span data-cite="epochGap">Epoch AI</span>.</p>
+          <svg id="q4-bars" aria-label="Bar chart of the strongest open-weight models by capability score, coloured by country"></svg>
+        </div>
+        <div>
+          <div class="kicker">How the calculation works</div>
+          <ol class="steps">
+            <li><strong>Measure the gap in points.</strong> Subtract the best open model a builder may use from the best closed model.</li>
+            <li><strong>Turn points into months.</strong> Divide by how many points the frontier gains a year. Epoch measured about 15.5 points a year after April 2024, against 8.3 before (<span data-cite="epochPace">Epoch</span>). At today's pace, the 7.8-point gap between the best open and closed models is about 6 months, matching Epoch's stricter estimate of the open-weight lag.</li>
+            <li><strong>Price the restriction.</strong> The origin penalty is the extra lag caused by excluding an origin: the gap between the best model overall and the best permitted one, in months.</li>
+            <li><strong>Run time forward.</strong> An origin that keeps releasing keeps pace with the frontier. An origin that stops stays where it was in May 2026, and the gap grows every month.</li>
+          </ol>
+          <div class="fb" data-fb="q4" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="lab" id="q4-lab">
+        <div class="lab-head"><div class="t">Try it: what if some open models were off limits?</div><div class="presets" id="q4-presets"></div></div>
+        <div class="lab-body wide-ctrl">
+          <div class="controls" id="q4-ctl"></div>
+          <div class="stage">
+            <div class="readouts" id="q4-ro"></div>
+            <svg id="q4-chart" aria-label="Capability over time for the closed frontier and for open models by origin"></svg>
+            <div class="chart-cap">Solid lines are origins Indian builders may use; dashed lines are excluded. Press <button class="chip" id="q4-play" type="button">▶ Play to 2029</button> to move time forward.</div>
+            <div class="pathway" id="q4-path"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <div class="kicker">Who pays for free models</div>
+          <h3 class="h2">Giving models away only works while someone can afford it</h3>
+          <p>Publishing weights gives away a model that cost millions of dollars to train. Publishers recover the cost indirectly. Meta uses its models in its own products. Alibaba sells cloud services built around Qwen. OpenAI's gpt-oss widens its reach among developers. Chinese start-ups such as Moonshot and Z.ai gain users and developers abroad.</p>
+          <p>These motives depend on the investment cycle. When capital is cheap, a market-funded publisher can afford to give models away. In a correction, it may stop. A lab funded outside those markets can continue. The burst simulation shows how this could shift the open-weight supply towards Chinese publishers.</p>
+        </div>
+        <div>
+          <div class="kicker">Why this is a geopolitical question</div>
+          <h3 class="h2">Developers tend to build on the best free model, wherever it comes from</h3>
+          <p>The ATOM Report finds that Chinese models passed US models in cumulative Hugging Face downloads in late July 2025, and that Qwen derivatives made up more than 40% of new language-model forks by August 2025, against about 15% for Llama (<span data-cite="atom">ATOM</span>). Hugging Face counted more than 150,000 Qwen derivatives by mid-2026 (<span data-cite="hfSummer">AILog</span>).</p>
+          <p>Open weights are files. They can be run offline and tested, which reduces some risks of using a foreign model, though it does not remove them. A rule that excludes a country's weights is a policy choice with a measurable cost, which the panel above puts in months.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap narrow">
+      <div class="kicker">What this means for India</div>
+      <h3 class="h2">Check open models for risk case by case, and build an Indian model that keeps up</h3>
+      <p>A blanket exclusion of Chinese weights would cost Indian builders most of a year of capability today, and more if US publishers cut back. A vetted register of open models, tested for security and behaviour and approved for specific uses, would let public bodies use the strongest weights where the risk is acceptable and avoid them where it is not. The longer-term hedge is an Indian open model family that stays close to the best non-Chinese open models and leads them on Indian languages. Add one in the panel to see what score it would need.</p>
+      <details class="more" style="margin-top:16px"><summary>Where this model could be wrong</summary><div>
+        <ul class="clean">
+          <li>The ranking is Epoch's snapshot of 29 May 2026. Newer releases from any origin will move the numbers; the score sliders let you test them.</li>
+          <li>The capability index measures general ability in English-language benchmarks. It does not measure Indian-language ability, where rankings may differ.</li>
+          <li>Converting points to months assumes the frontier's recent pace holds. A plateau lowers the pace, which makes a given gap worth more months.</li>
+          <li>Restricted-licence models count as open here if Epoch lists them as open weights. Licence terms can matter for commercial use.</li>
+        </ul>
+      </div></details>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="silicon">← Question 3</button><button class="btn" data-go="distil">Question 5: Distillation →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     Q5 DISTILLATION
+     ===================================================================== -->
+<section class="tab" id="distil" role="tabpanel">
+  <div class="band">
+    <div class="wrap">
+      <div class="kicker">Question 5 · Distillation</div>
+      <h2 class="h-q">What does it cost to copy a frontier model's skills through its API, and why do chip export controls not reach it?</h2>
+      <div class="answer">
+        <div class="lbl">Short answer</div>
+        <p>Distillation trains a smaller student model on a stronger teacher model's answers. In February 2026 Anthropic reported that DeepSeek, Moonshot and MiniMax had drawn more than 16 million exchanges from Claude through about 24,000 fraudulent accounts, aimed at its coding and agentic skills (<span data-cite="anthDistill">TechCrunch</span>). At our assumed lengths and prices, buying that data and training a student on it costs about <b data-v="q5.cost"></b>, or <b data-v="q5.ratio"></b> of a $490 million training run, and extraction takes days. US export controls govern chips and, since November 2026, remote access to chips (<span data-cite="bisRemote">Federal Register</span>). They do not govern API traffic. For Indian labs, distilling from an open-weight teacher whose licence allows it costs about <b data-v="q5.open"></b> for a two-million-example domain model. It needs no accounts and breaches no terms of service.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <div class="kicker">How the calculation works</div>
+          <ol class="steps">
+            <li><strong>Buy the teacher's answers.</strong> Exchanges × tokens per exchange × the API price. Anthropic's breakdown: MiniMax more than 13 million exchanges, Moonshot more than 3.4 million, DeepSeek more than 150,000 (<span data-cite="anthDistill2">Infosecurity</span>).</li>
+            <li><strong>Obtain accounts.</strong> A provider bans accounts it detects, so a copier needs more accounts than it uses, and pays for each one. Identity checks on customers raise this cost.</li>
+            <li><strong>Train the student.</strong> Training compute is about 6 × active parameters × training tokens. We convert that into GPU-hours at 40% of an H100's peak speed.</li>
+            <li><strong>Compare with the teacher.</strong> The ratio of copy cost to the teacher's training cost shows how much of the investment a copier avoids.</li>
+          </ol>
+          <div class="note" style="margin-top:16px"><strong>There are smaller examples too.</strong> In 2025, Stanford and University of Washington researchers trained the s1 reasoning model on 1,000 questions with answers from Gemini, for under $50 of compute: 26 minutes on 16 H100s (<span data-cite="s1">TechCrunch</span>). Berkeley's Sky-T1 cost about $450 (<span data-cite="skyT1">Berkeley</span>).</div>
+        </div>
+        <div>
+          <div class="fb" data-fb="q5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="lab" id="q5-lab">
+        <div class="lab-head"><div class="t">Try it: what does it cost to copy a model?</div><div class="seg" id="q5-seg"></div></div>
+        <div class="lab-body wide-ctrl">
+          <div class="controls" id="q5-ctl">
+            <div class="ctl"><label>Presets</label><div class="presets" id="q5-presets"></div></div>
+          </div>
+          <div class="stage">
+            <div class="readouts" id="q5-ro"></div>
+            <svg id="q5-lanes" aria-label="Animated channel from teacher model to student model through accounts"></svg>
+            <div class="h3" style="font-size:16px; margin-top:10px">Cost to copy against the cost to build (log scale)</div>
+            <svg id="q5-ladder" aria-label="Log-scale bars comparing teacher training cost with the cost of copying"></svg>
+            <div class="pathway" id="q5-path"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <div class="kicker">Why chip rules miss this</div>
+          <h3 class="h2">Skills can cross borders without any chips or model files crossing</h3>
+          <p>Export controls were written for physical goods and, later, for model weights. In November 2026 the Commerce Department revoked the weight controls of the AI Diffusion Rule and restricted remote access to advanced chips through cloud services, with stricter know-your-customer duties for data centres (<span data-cite="wilmer">WilmerHale</span>). API traffic to a model hosted in the United States is still not an export. The Remote Access Security Act would make it one. The House passed it 369–22 in January 2026, and it has not moved in the Senate (<span data-cite="rasa">Kharon</span>).</p>
+          <p>Anthropic argues that distillation at scale still needs advanced chips to train and serve the student, which supports chip controls. Both points hold: chips cap how large a copy can be built and served, while APIs carry the skills. Copying shortens the frontier's premium window from months to weeks, which links this question to Question 1.</p>
+        </div>
+        <div>
+          <div class="kicker">What this means for India</div>
+          <h3 class="h2">Learn from open models, and get ready for identity checks on API access</h3>
+          <p>For Indian labs, distillation is a legitimate and low-cost way to build Indian-language and domain models when the teacher's licence allows it, as DeepSeek's MIT-licensed weights do. The panel prices a legal-domain student built this way at about <b data-v="q5.open"></b>.</p>
+          <p>The exposure runs the other way too. If the United States treats API access as an export, or providers demand stronger identity checks after these campaigns, Indian developers and firms will face them. India's interest is in being treated as a trusted destination for API and cloud access, which belongs on the agenda of the US–India technology dialogue alongside chips.</p>
+          <details class="more" style="margin-top:12px"><summary>Where this model could be wrong</summary><div>
+            <ul class="clean">
+              <li>Exchange lengths and account costs are our assumptions. Anthropic did not publish them.</li>
+              <li>A distilled student usually performs below its teacher on difficult tasks. The copy ratio measures cost, not equal capability.</li>
+              <li>Student training here covers fine-tuning on the collected data. Building the student's base model, if not already available, costs more.</li>
+            </ul>
+          </div></details>
+        </div>
+      </div>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="openw">← Question 4</button><button class="btn" data-go="pathways">Cycle simulator →</button></div>
     </div>
   </div>
 </section>
@@ -449,8 +641,8 @@
 <section class="tab" id="pathways" role="tabpanel">
   <div class="band">
     <div class="wrap">
-      <div class="kicker">Pathways simulator</div>
-      <h2 class="h-q">Run the investment cycle forward to 2032 and read what each pathway means for India</h2>
+      <div class="kicker">Cycle simulator</div>
+      <h2 class="h-q">What happens if we run the investment cycle forward to 2032?</h2>
       <p class="lede" style="margin-top:14px">This is a stock-and-flow model of the kind built in Vensim or NetLogo. Boxes are stocks, quantities that build up or drain over time. Circles are values calculated each quarter. Arrows show what drives what; a + means the two move together, a − means they move in opposite directions. The loops are those in Goswami (2026): R1, the speculative boom, and R2, demand and adoption, push spending up; B1, the gap between revenue and capital spending, and B2, efficiency gains, hold it back.</p>
     </div>
   </div>
@@ -459,7 +651,7 @@
     <div class="wrap">
       <div class="lab" id="sim-lab">
         <div class="lab-head">
-          <div class="t">Simulator · Q4 2026 to Q4 2032, quarterly</div>
+          <div class="t">The cycle, quarter by quarter, from late 2026 to 2032</div>
           <div class="sim-top">
             <span class="clock" id="sim-clock">Q4 2026</span>
             <button class="btn" id="sim-run" type="button">▶ Run</button>
@@ -495,8 +687,8 @@
     <div class="wrap">
       <div class="grid g2" style="align-items:start">
         <div>
-          <div class="kicker">What each control does</div>
-          <h3 class="h2">Six levers</h3>
+          <div class="kicker">What the sliders do</div>
+          <h3 class="h2">What you can change, and what each setting represents</h3>
           <ul class="clean">
             <li><strong>Adoption speed</strong> sets how fast use of AI spreads through firms and government. Goswami (2026) treats this as the variable that decides the cycle.</li>
             <li><strong>Capability growth</strong> sets how much better models get each year. A low value represents a plateau in returns from scale.</li>
@@ -507,19 +699,127 @@
           </ul>
         </div>
         <div>
-          <div class="kicker">The equations, quarter by quarter</div>
-          <div class="formula">
-            <div class="eq">Adoption<sub>+</sub> <span class="o">=</span> s · A(1 − A) · price<sup>−0.35</sup></div>
-            <div class="eq">Revenue <span class="o">=</span> $200bn · (A ÷ 0.18) · Capability<sup>0.35</sup></div>
-            <div class="eq">Capex growth <span class="o">=</span> β·0.3·(Confidence − 0.6) + 0.4·circ</div>
-            <div class="eq">Confidence<sub>+</sub> <span class="o">=</span> 1.5·(Revenue/Capex − hurdle) + 0.2·(rev. growth − 0.35)</div>
-            <div class="eq">Capacity<sub>+</sub> <span class="o">=</span> 0.42·(Capex/730)·1.3<sup>t</sup>·(1 − grid) − 0.14·Capacity</div>
-            <div class="eq">GPU price <span class="o">=</span> (Demand ÷ Capacity)<sup>0.8</sup> · 0.88<sup>t</sup></div>
-          </div>
+          <div class="kicker">How the simulator works out each quarter</div>
+          <div class="fb" data-fb="sim"></div>
           <p class="small muted" style="margin-top:10px">Starting values: capital spending $730bn a year (<span data-cite="capex">tracker</span>); AI revenue $200bn a year, our estimate from reported run rates <span class="g g-own">own</span>; investors' hurdle rises from 0.27 to 0.75 of capital spending covered by revenue, after Bain's estimate that about $2tn of revenue is needed by 2030 (cited in <span data-cite="goswami26">Goswami 2026</span>). The model is a teaching tool for comparing pathways. Its numbers are not forecasts.</p>
         </div>
       </div>
-      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="silicon">← Question 3</button><button class="btn" data-go="recs">Recommendations →</button></div>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="distil">← Question 5</button><button class="btn" data-go="burst">After the burst →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     AFTER THE BURST
+     ===================================================================== -->
+<section class="tab" id="burst" role="tabpanel">
+  <div class="band">
+    <div class="wrap">
+      <div class="kicker">Simulation · After the burst</div>
+      <h2 class="h-q">If the AI bubble bursts, how do losses travel through the financing web, and what can India and the world build afterwards?</h2>
+      <p class="lede" style="margin-top:14px">The AI build-out is financed through a web of contracts and loans. OpenAI has a $300 billion contract with Oracle (<span data-cite="oracleOAI">Built In</span>) and has committed $250 billion to Microsoft's cloud (<span data-cite="goswami26">Goswami 2026</span>). Meta's Hyperion data centre is funded by $27 billion of bonds sold by a separate company it partly owns. Oracle's rating fell to one notch above junk in July 2026, and loans tied to its projects have traded at 89–91 cents on the dollar (<span data-cite="aiDebt">Bloomberg via Naked Capitalism</span>). The simulation sets off a shock in that web and follows it round by round. Then it asks what comes next.</p>
+    </div>
+  </div>
+
+  <div class="band deep tight">
+    <div class="wrap">
+      <div class="lab" id="bu-lab">
+        <div class="lab-head">
+          <div class="t">Set off a shock and follow the losses</div>
+          <div class="sim-top"><button class="btn" id="bu-go" type="button">▶ Set it off</button><button class="btn ghost" id="bu-reset" type="button">Reset</button></div>
+        </div>
+        <div class="lab-body stack">
+          <div class="controls" id="bu-ctl">
+            <div class="ctl"><label>Presets</label><div class="presets" id="bu-presets"></div></div>
+          </div>
+          <div class="stage">
+            <div class="legend" id="bu-legend"></div>
+            <div class="net-wrap"><svg id="bu-net" aria-label="Network of AI firms, lenders and investors, with exposures between them"></svg></div>
+            <p class="chart-cap">Circle size reflects a firm's buffer, the loss it can absorb. The ring shows how much buffer is left. Lines are exposures; hover for the amount and source. Red pulses carry losses from a failed firm to those exposed to it.</p>
+            <div class="bu-side">
+              <div><div class="h3" style="font-size:16px">What happened, round by round</div><ol id="bu-ticker"></ol></div>
+              <div id="bu-gauge"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="bu-after">
+    <div class="wrap">
+      <div class="kicker">After the cascade</div>
+      <h3 class="h2">What's left standing, and where the world might go from here</h3>
+      <div class="grid g2" style="align-items:start; margin-top:10px">
+        <div class="card flat">
+          <h3>Who lost the most</h3>
+          <div id="bu-groups"></div>
+        </div>
+        <div class="card flat">
+          <h3>How the world might respond</h3>
+          <p class="small muted">Relative weight of the responses, scored from the state of the web after the cascade <span class="g g-own">own</span>.</p>
+          <div id="bu-alts"></div>
+        </div>
+      </div>
+      <div class="card flat" style="margin-top:20px">
+        <h3>Where this leaves India</h3>
+        <div class="readouts" id="bu-india" style="margin-top:10px"></div>
+        <div class="pathway" id="bu-path"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <div class="kicker">How the simulation decides who fails</div>
+          <ol class="steps">
+            <li><strong>A shock hits.</strong> A lab misses its revenue plan, credit markets stop refinancing, revenue falls across the market, or an efficiency gain cuts the compute needed.</li>
+            <li><strong>A firm fails when its losses exceed its buffer.</strong> Buffers are our estimates of the losses a firm can absorb from its cash and its other businesses.</li>
+            <li><strong>Losses pass along exposures.</strong> An equity stake loses 85% of its value. A loan loses the share not recovered. A cancelled contract loses part of its value, because the capacity can be re-let at lower prices.</li>
+            <li><strong>Failed firms' GPUs reach the market.</strong> Rents fall, and every firm holding GPUs loses part of their value. Firms close to their limit can then fail.</li>
+            <li><strong>Repeat until no new firm fails.</strong></li>
+          </ol>
+          <div class="fb" data-fb="burst" style="margin:6px 0 14px"></div>
+          <p class="small muted">Exposure amounts come from public reports where available; the rest, and all buffers, are our order-of-magnitude estimates <span class="g g-own">own</span>. The Method tab lists every link. The simulation shows how losses could travel. It does not predict which firms will fail.</p>
+        </div>
+        <div>
+          <div class="kicker">What history tells us</div>
+          <h3 class="h2">Bubbles burst, but what they built usually stays</h3>
+          <p>In the dot-com boom US telecom firms laid about 80 million miles of fibre. At the peak, 85–95% of it was unused. WorldCom and Global Crossing went bankrupt, and the cheap capacity they left behind carried the next generation of internet businesses (<span data-cite="goswami26">Goswami 2026</span>). Railway manias in Britain and the United States followed the same course: investors lost, the track remained.</p>
+          <p>A burst in AI would leave data centres, GPUs, trained researchers and published models. GPUs lose value faster than fibre or track, because next year's chips are better, so the window to use distressed capacity is a few years, not decades. Commentators have warned that a sudden stop in data-centre lending could force fire sales (<span data-cite="bulletin">Bulletin</span>), and that circular deals between chip makers and their customers concentrate the risk (<span data-cite="fortune26">Fortune</span>).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="kicker">After the burst</div>
+      <h3 class="h2">What the world could do next, and what India could do</h3>
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <h3 class="h3">The world</h3>
+          <ul class="clean">
+            <li><strong>Consolidation.</strong> Hyperscalers, funded by other businesses, buy distressed labs and data centres. Capability concentrates further.</li>
+            <li><strong>State absorption.</strong> Losses at banks and bond funds push governments to rescue or take over infrastructure. US officials said in November 2025 that there would be no federal bailout for AI (<span data-cite="goswami26">Goswami 2026</span>); a banking crisis would test that.</li>
+            <li><strong>Open commons.</strong> Released researchers and cheap compute strengthen universities and open-weight publishers. Chinese labs, funded outside these markets, are likely to keep releasing.</li>
+            <li><strong>Fragmentation.</strong> Governments protect surviving national champions with tighter export and access controls.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h3">India</h3>
+          <ul class="clean">
+            <li><strong>Buy compute, not companies.</strong> Distressed GPU-hours on short, index-linked contracts give the IndiaAI Mission more compute for the same budget, without taking on hardware that will be outdated in a few years.</li>
+            <li><strong>Hire the people.</strong> A failed lab releases researchers and engineers, many of Indian origin. A ready visa and research-grant route would bring some of them to Indian institutions.</li>
+            <li><strong>Protect the lenders.</strong> Stress-test public lenders' GPU-secured loans now, before a burst, using the correction scenario in Question 3.</li>
+            <li><strong>Secure the open-weight base.</strong> If US open releases slow and Chinese ones continue, India's choice in Question 4 sharpens. An Indian base model that keeps pace reduces the dependence either way.</li>
+            <li><strong>Keep building demand.</strong> Goswami (2026) proposes a digital-public-infrastructure layer for AI in public services. Demand that does not depend on the global cycle keeps Indian AI firms running through a downturn.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="pathways">← Cycle simulator</button><button class="btn" data-go="recs">Recommendations →</button></div>
     </div>
   </div>
 </section>
@@ -531,8 +831,8 @@
   <div class="band">
     <div class="wrap">
       <div class="kicker">Recommendations</div>
-      <h2 class="h-q">From findings to recommendations</h2>
-      <p class="lede" style="margin-top:14px">Each recommendation follows from one or more findings. Click a finding to highlight what follows from it, or a recommendation to see what it rests on. The recommendations build on, and in places narrow, the five in Goswami (2026, section 9). Each names who would act, and the measurement that would show whether it is working.</p>
+      <h2 class="h-q">What we found, and what we think should follow</h2>
+      <p class="lede" style="margin-top:14px">A recommendation follows from one or more findings. Click a finding to highlight what follows from it, or a recommendation to see what it rests on. The recommendations build on, and in places narrow, those in Goswami (2026, section 9), and name who would act.</p>
     </div>
   </div>
   <div class="band deep">
@@ -547,15 +847,17 @@
   </div>
   <div class="band">
     <div class="wrap narrow">
-      <div class="kicker">What would change these recommendations</div>
-      <h3 class="h2">Conditions under which they should be revisited</h3>
+      <div class="kicker">When to think again</div>
+      <h3 class="h2">These recommendations would change if any of the following happened</h3>
       <ul class="clean">
         <li><strong>If the open-weight lag widens</strong> to a year or more (Epoch measures it quarterly), the premium window for a frontier-class Indian model would lengthen, and R1 would need revisiting. Test it in the Shelf life panel with L = 12.</li>
-        <li><strong>If closed models' tokenizers close the script gap</strong> to below about 1.5 times for major Indian languages, the cost case for adaptation weakens to the non-cost factors: residency, latency, control. Test it with f = 1.5 in the Script premium panel.</li>
-        <li><strong>If GPU rental prices rise for several years</strong>, as H100 prices did through 2026, owners gain and index-linked buyers pay more. R3 still holds for lenders, because tenor risk remains. Test it with scenario I and a negative decline in the Silicon panel.</li>
+        <li><strong>If closed models' tokenizers close the script gap</strong> to below about 1.5 times for major Indian languages, the cost case for adaptation weakens, leaving non-cost factors such as data residency and latency. Test it with f = 1.5 in the Script premium panel.</li>
+        <li><strong>If GPU rental prices rise for several years</strong>, as H100 prices did through 2026, owners gain and index-linked buyers pay more. R5 still holds for lenders, because tenor risk remains. Test it with scenario I and a negative decline in the Silicon panel.</li>
+        <li><strong>If strong non-Chinese open models appear</strong>, the origin penalty in Question 4 shrinks and R7 matters less. Test it by raising a score in the Open weights panel.</li>
+        <li><strong>If the United States makes API access an export</strong>, the distillation route through closed APIs closes, and R8's emphasis on open teachers becomes the only route.</li>
         <li><strong>If adoption in Indian government and regulated sectors is fast</strong>, the volume thresholds in Q2 are crossed sooner, and more services move to adapted models.</li>
       </ul>
-      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="pathways">← Simulator</button><button class="btn" data-go="method">Method and data →</button></div>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="burst">← After the burst</button><button class="btn" data-go="method">Method and data →</button></div>
     </div>
   </div>
 </section>
@@ -567,26 +869,26 @@
   <div class="band">
     <div class="wrap">
       <div class="kicker">Method and data</div>
-      <h2 class="h-q">Every number, its source, and its grade</h2>
-      <p class="lede" style="margin-top:14px">The dashboard uses public data available on 27 November 2026. Where a figure is a company's own annualised run rate, an industry tracker or our assumption, the grade says so. Grade D material is not used. Rupee conversions use ₹88 to the dollar.</p>
+      <h2 class="h-q">Where every number comes from, and how much to trust it</h2>
+      <p class="lede" style="margin-top:14px">The dashboard uses public data available on 27 November 2026. Where a figure is a company's own run rate or our assumption, the grade says so. Grade D material is not used. Rupee conversions use ₹88 to the dollar.</p>
       <div class="grid g4" style="margin-top:20px">
         <div class="card flat"><span class="g g-A">A</span> <strong>Primary or peer-reviewed.</strong><p class="small muted" style="margin-top:6px">Research organisation datasets, papers, statutory filings.</p></div>
         <div class="card flat"><span class="g g-B">B</span> <strong>Reputable secondary.</strong><p class="small muted" style="margin-top:6px">Press reports of filings, ratings-agency figures, parliamentary replies reported in the press.</p></div>
         <div class="card flat"><span class="g g-C">C</span> <strong>Industry estimate.</strong><p class="small muted" style="margin-top:6px">Trackers and vendor surveys. Used for context and defaults you can change.</p></div>
-        <div class="card flat"><span class="g g-own">own</span> <strong>Our assumption.</strong><p class="small muted" style="margin-top:6px">Model constructions and parameter choices, each exposed as a control.</p></div>
+        <div class="card flat"><span class="g g-own">own</span> <strong>Our assumption.</strong><p class="small muted" style="margin-top:6px">Model constructions and parameter choices, exposed as controls.</p></div>
       </div>
     </div>
   </div>
   <div class="band deep">
     <div class="wrap">
-      <div class="kicker">Data register</div>
+      <div class="kicker">All the data in one table</div>
       <div class="filter"><input type="search" id="reg-q" placeholder="Filter by keyword, e.g. Telugu, GPU, Epoch" aria-label="Filter the data register"><button class="btn ghost" id="reg-csv" type="button">Download CSV</button></div>
       <div class="tbl-wrap"><table class="data" id="reg"><thead><tr><th>Quantity</th><th>Value</th><th>Used in</th><th>Source</th></tr></thead><tbody></tbody></table></div>
     </div>
   </div>
   <div class="band">
     <div class="wrap narrow">
-      <div class="kicker">Models and assumptions</div>
+      <div class="kicker">The models in full</div>
       <details class="more" open><summary>Question 1: the shelf-life equation</summary><div>
         <p>Revenue from a model in month t is R₀·e<sup>−δt</sup>, with δ = ln(k)/12. The model earns margin m while ahead of open weights (months 0 to W, where W = L − b) and margin m<sub>c</sub> from W to replacement at T. Integrating gives gross profit as R₀ multiplied by the bracket in the equation; setting gross profit equal to the training cost C gives R₀. If W = 0 the model earns only the commodity margin. Defaults: k = 10 (upper end of Epoch's 5–10× range), L = 4 (Epoch), T = 9, m = 60%, m<sub>c</sub> = 10% <span class="g g-own">own</span>.</p>
       </div></details>
@@ -596,13 +898,23 @@
       <details class="more"><summary>Question 3: the silicon equations</summary><div>
         <p>Yearly rent follows P₀·(1−d)<sup>y−1</sup> with a one-time fall s from year 2. Owner cash is utilisation × 8,760 hours × (rent − operating cost), floored at zero. Collateral value is the present value of remaining cash. The loan is an annuity at the same rate. Scenario parameters (s, d, u): I (0%, 15%, 85%); II (30%, 35%, 55%); III (0%, 25%, 70%); IV (50%, 35%, 45%) <span class="g g-own">own</span>, set within the range of observed H100 price movements, which fell by roughly 45% a year between 2023 and 2025 and rose by about 40% in 2026.</p>
       </div></details>
-      <details class="more"><summary>Simulator: full specification</summary><div>
+      <details class="more"><summary>Question 4: the origin penalty</summary><div>
+        <p>Scores are from Epoch's table of 29 May 2026: best closed model GPT-5.5 Pro at 159.35; best open models Kimi K2.6 (China) 151.60, gpt-oss-120b (United States) 140.79, Magistral Small 1.1 (France) 133.18 <span class="g g-A">A</span>. Months = 12 × points ÷ pace; pace 15.5 points a year from Epoch's December 2025 analysis, which Epoch has since marked as superseded <span class="g g-B">B</span>. An origin that keeps releasing gains the same points a year as the frontier; a frozen origin stays at its May 2026 score <span class="g g-own">own</span>.</p>
+      </div></details>
+      <details class="more"><summary>Question 5: the copy-cost equations</summary><div>
+        <p>Extraction cost = exchanges × (1,500 input tokens × input price + output tokens × output price) + accounts ÷ (1 − ban rate) × cost per account. Student training compute = 6 × active parameters × tokens × 2 epochs, at 40% of an H100's 989 TFLOP/s peak. Defaults: 16 million exchanges and 24,000 accounts (Anthropic, as reported) <span class="g g-B">B</span>; 4,000 output tokens, $20 per million output tokens, $20 per account, 30% ban rate, 100 exchanges per account a day, a 32-billion-active-parameter student, $3 per GPU-hour <span class="g g-own">own</span>. The open-teacher route generates the same tokens at 2,000 tokens per second per GPU on IndiaAI GPUs at ₹92 an hour.</p>
+      </div></details>
+      <details class="more"><summary>After the burst: the network and its links</summary><div>
+        <p>Firms fail when cumulative losses exceed their buffer. Losses pass from a failed firm to those exposed to it: equity at 85%, loans at (1 − recovery), contracts at the contract-loss share. When a firm fails, the compute it held or had contracted for is dumped, cutting GPU rents by the fire-sale intensity times its market share (OpenAI 25%, Anthropic 15%, Oracle 8%, xAI 6%, CoreWeave 5%, other neoclouds 4%, Hyperion 3%, capped at 85%) <span class="g g-own">own</span>. Firms holding GPUs lose half the rent fall times their GPU assets. The alternative weights are simple scores based on which groups lost most. Links and their sources:</p>
+        <div class="tbl-wrap"><table class="data" id="bu-edges"><thead><tr><th>Exposed firm</th><th>Exposed to</th><th>Amount</th><th>Type</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+      </div></details>
+      <details class="more"><summary>Cycle simulator: every equation and starting value</summary><div>
         <p>Quarterly Euler steps from Q4 2026 for 24 quarters. Stocks: adoption A (start 0.18), capability (1.0), investor confidence (1.0), compute capacity (1.0), capital spending ($730bn). Revenue = 200·(A/0.18)·capability<sup>0.35</sup>. Investor hurdle = min(0.75, 0.27 + 0.08·years). Confidence below 0.7 loses a further 0.3 a year (distress); below 0.6 capital spending falls by an extra 30% a year. A correction is recorded when confidence falls below 0.5 or capital spending falls below 65% of its peak. The end state is placed in Goswami's (2026) Matrix 2: capability growth of 25% a year or more counts as "advancing"; revenue covering at least 85% of the hurdle with confidence at 0.8 or more counts as "materialising". All coefficients are our assumptions <span class="g g-own">own</span>, chosen so the default run reproduces 2026 capital spending and an AI revenue base consistent with reported run rates.</p>
       </div></details>
-      <details class="more"><summary>Plain-language glossary</summary><div>
+      <details class="more"><summary>A glossary in plain words</summary><div>
         <ul class="clean">
           <li><strong>Pretraining:</strong> the first and largest training run, on a broad body of text, that produces a base model.</li>
-          <li><strong>Post-training and adaptation:</strong> further training on smaller, targeted data to make a base model follow instructions, use a language well, or do a specific task.</li>
+          <li><strong>Post-training and adaptation:</strong> further training on smaller, targeted data to make a base model follow instructions or do a specific task.</li>
           <li><strong>Inference or serving:</strong> running a trained model to answer users' requests.</li>
           <li><strong>Token:</strong> the unit of text a model reads and writes, and the unit in which API use is priced.</li>
           <li><strong>Tokenizer and token ratio:</strong> the procedure that cuts text into tokens; the ratio is how many tokens a language needs for the same content as English.</li>
@@ -614,10 +926,11 @@
       </div></details>
       <details class="more"><summary>What changed from the previous version</summary><div>
         <ul class="clean">
-          <li>The broad question "where does the money go, and what should India do" is replaced by three narrow questions, each with its own model and a short answer up front.</li>
+          <li>The broad question "where does the money go, and what should India do" is replaced by specific research questions, with a model and a short answer up front for every question.</li>
+          <li>New in this edition: open weights and the cost of excluding an origin; distillation and the reach of export controls; a simulation of a burst in the AI financing web and the alternatives that follow.</li>
           <li>The 2024 cost model for pretraining is replaced by measured 2026 quantities: the rate at which the price of a capability falls, and the open-weight lag. These hold whether or not returns from scaling slow down.</li>
-          <li>Recommendations no longer assume that geopolitics or export controls drive Indian choices. Q2 treats the choice to rent, adapt or train as a use-case decision driven by language, volume, accuracy and residency.</li>
-          <li>The writing has been revised for plain language, and each figure carries a link and a grade where it is used.</li>
+          <li>Recommendations no longer assume that geopolitics or export controls drive Indian choices. Q2 treats the choice to rent or adapt as a use-case decision driven by language, volume, accuracy and residency.</li>
+          <li>The writing has been revised for plain language. Figures carry a link and a grade where they are used.</li>
         </ul>
       </div></details>
     </div>
@@ -628,19 +941,24 @@
 
 <footer>
   <div class="wrap row">
-    <div>Shelf Life, Script and Silicon · Takshashila Institution, Bengaluru · November 2026</div>
+    <div>India in the AI Investment Cycle · Takshashila Institution, Bengaluru · November 2026</div>
     <div>Companion to <a href="https://takshashila.org.in/content/publications/20260708-ai-investment-cycle.html" target="_blank" rel="noopener">The AI Investment Cycle</a> · Data and code are on this site's repository</div>
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=5"></script>
-<script src="assets/js/core.js?v=5"></script>
-<script src="assets/js/models.js?v=5"></script>
-<script src="assets/js/overview.js?v=5"></script>
-<script src="assets/js/q1.js?v=5"></script>
-<script src="assets/js/q2.js?v=5"></script>
-<script src="assets/js/q3.js?v=5"></script>
-<script src="assets/js/sim.js?v=5"></script>
-<script src="assets/js/recs.js?v=5"></script>
+<script src="assets/js/data.js?v=13"></script>
+<script src="assets/js/core.js?v=13"></script>
+<script src="assets/js/models.js?v=13"></script>
+<script src="assets/js/overview.js?v=13"></script>
+<script src="assets/js/q1.js?v=13"></script>
+<script src="assets/js/q2.js?v=13"></script>
+<script src="assets/js/q3.js?v=13"></script>
+<script src="assets/js/q4.js?v=13"></script>
+<script src="assets/js/q5.js?v=13"></script>
+<script src="assets/js/sim.js?v=13"></script>
+<script src="assets/js/burst.js?v=13"></script>
+<script src="assets/js/recs.js?v=13"></script>
+<script src="assets/js/formulas.js?v=13"></script>
+<script src="assets/js/lifecycle.js?v=13"></script>
 </body>
 </html>

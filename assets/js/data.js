@@ -31,7 +31,103 @@ window.SRC = {
   depr: { t: "Luminix, GPU depreciation: Burry vs hyperscaler useful lives (2026)", u: "https://www.useluminix.com/reports/industry-analysis/gpu-depreciation-debate", g: "C" },
   jll: { t: "JLL, India data centre 2026 mid-year report", u: "https://www.jll.com/en-in/insights/market-dynamics/india-data-centers", g: "B" },
   cbre: { t: "IBEF, citing CBRE: India data centre capacity to reach 2 GW by end-2026", u: "https://www.ibef.org/news/india-likely-to-add-more-than-200-mw-of-new-data-centre-capacity-in-h2-2026-pushing-total-capacity-to-2-gw-cbre", g: "B" },
-  benchlm: { t: "BenchLM, LLM pricing statistics (Nov 2026)", u: "https://benchlm.ai/stats/llm-pricing", g: "C" }
+  benchlm: { t: "BenchLM, LLM pricing statistics (Nov 2026)", u: "https://benchlm.ai/stats/llm-pricing", g: "C" },
+  epochUSCN: { t: "Epoch AI, Chinese AI models have lagged the US frontier by 7 months on average since 2023 (2 Jan 2026)", u: "https://epoch.ai/data-insights/us-vs-china-eci", g: "A" },
+  epochPace: { t: "Epoch AI, AI capabilities progress has sped up (Dec 2025; about 15.5 ECI points a year since Apr 2024)", u: "https://epoch.ai/data-insights/ai-capabilities-progress-has-sped-up", g: "B" },
+  atom: { t: "The ATOM Report: Measuring the Open Language Model Ecosystem, arXiv:2604.07190 (Apr 2026)", u: "https://arxiv.org/abs/2604.07190", g: "A" },
+  hfSummer: { t: "Hugging Face state of open models, summer 2026 (as reported by AILog)", u: "https://www.aimodeling.com/en/news/slug/hugging-face-state-of-open-models-summer-2026", g: "C" },
+  anthDistill: { t: "TechCrunch, Anthropic accuses Chinese AI labs of mining Claude (23 Feb 2026)", u: "https://techcrunch.com/2026/02/23/anthropic-accuses-chinese-ai-labs-of-mining-claude-as-us-debates-ai-chip-exports/", g: "B" },
+  anthDistill2: { t: "Infosecurity Magazine, Chinese AI firms hit Claude with distillation attacks (Feb 2026)", u: "https://www.infosecurity-magazine.com/news/chinese-ai-claude-distillation/", g: "B" },
+  s1: { t: "TechCrunch, Researchers created an open rival to OpenAI's o1 for under $50 (5 Feb 2025)", u: "https://techcrunch.com/2025/02/05/researchers-created-an-open-rival-to-openais-o1-reasoning-model-for-under-50", g: "B" },
+  skyT1: { t: "Berkeley Sky Computing Lab, Sky-T1: train your own o1-preview model within $450", u: "https://sky.cs.berkeley.edu/?p=2890", g: "A" },
+  bisRemote: { t: "Federal Register, Addressing Remote Access to Advanced Semiconductors (19 Nov 2026)", u: "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors", g: "A" },
+  wilmer: { t: "WilmerHale, US restricts remote access to advanced AI chips and rescinds the AI Diffusion Rule (17 Nov 2026)", u: "https://www.wilmerhale.com/en/insights/client-alerts/20261117-us-government-restricts-remote-access-to-advanced-ai-chips-and-formally-rescinds-the-ai-diffusion-rule", g: "B" },
+  rasa: { t: "Kharon, the AI Remote Access Rule and the Remote Access Security Act", u: "https://www.kharon.com/resources/guide/export-controls/understanding-remote-access-controls-the-ai-remote-access-rule-and-the-remote-access-security-act", g: "B" },
+  oracleOAI: { t: "Built In, OpenAI's cloud deals including the $300bn Oracle contract", u: "https://builtin.com/articles/openai-cloud-deals", g: "B" },
+  cwOAI: { t: "Yahoo Finance, CoreWeave's $6.5bn OpenAI deal takes the total to $22.4bn (Sep 2025)", u: "https://finance.yahoo.com/news/coreweave-strikes-65-billion-deal-with-openai-to-power-next-gen-ai-models-143554085.html", g: "B" },
+  msftAnth: { t: "Microsoft, NVIDIA and Anthropic announce strategic partnerships (18 Nov 2025)", u: "https://blogs.microsoft.com/blog/2025/11/18/microsoft-nvidia-and-anthropic-announce-strategic-partnerships/", g: "A" },
+  crnAmazon: { t: "CRN Asia, Amazon-backed Anthropic inks Microsoft and Nvidia deals", u: "https://www.crnasia.com/news-network/2025/amazon-backed-anthropic-inks-microsoft", g: "B" },
+  anthRaise: { t: "Yahoo Finance, Anthropic raises $65 billion in latest funding round (2026)", u: "https://finance.yahoo.com/markets/article/anthropic-more-valuable-than-openai-in-latest-funding-round-184115376.html", g: "B" },
+  aiDebt: { t: "Naked Capitalism (reprinting Bloomberg), Banks struggle to digest the debt driving the AI boom (Oct 2026)", u: "https://www.nakedcapitalism.com/2026/10/banks-struggle-to-digest-the-mounting-debt-driving-the-ai-boom.html", g: "B" },
+  aiDebt2: { t: "ECM Source, AI debt deluge meets pushback (Aug 2026)", u: "https://ecmsource.com/ai-bond-issuance-570b-investor-pushback-coverage-august-2026/", g: "C" },
+  aiDebt3: { t: "Marcus Today, Who funds AI debt, and who is stretched (Oct 2026)", u: "https://marcustoday.com.au/2026/10/who-funds-ai-debt-and-who-is-stretched/", g: "C" },
+  bulletin: { t: "Bulletin of the Atomic Scientists, When it all comes crashing down: the aftermath of the AI boom (Dec 2025)", u: "https://thebulletin.org/2025/12/when-it-all-comes-crashing-down-the-aftermath-of-the-ai-boom/", g: "B" },
+  epochGPU: { t: "Epoch AI, Trends in GPU price-performance (FLOP/s per dollar of ML GPUs doubles about every 2.1 years)", u: "https://epoch.ai/blog/trends-in-gpu-price-performance", g: "A" },
+  hoAlgo: { t: "Ho et al., Algorithmic progress in language models, NeurIPS 2024 (compute for a fixed result halves about every 8 months)", u: "https://arxiv.org/abs/2403.05812", g: "A" },
+  nvRoadmap: { t: "Tom's Hardware, Nvidia's roadmap: Rubin, Rubin Ultra, Feynman", u: "https://www.tomshardware.com/tech-industry/semiconductors/nvidia-enterprise-roadmap-rubin-rubin-ultra-feynman-and-silicon-photonics", g: "B" },
+  fortune26: { t: "Fortune, AI bubble financing: Nvidia, CoreWeave, circular deals and credit (18 Nov 2026)", u: "https://fortune.com/2026/11/18/ai-bubble-financing-nvidia-coreweave-circular-deals-credit-mark-minevich/", g: "B" }
+};
+
+/* Best open-weight model by origin, and best closed model, Epoch Capabilities Index (ECI),
+   from the Epoch table published 29 May 2026. */
+window.OPEN = {
+  asOf: 2026.41,
+  frontier: { m: "GPT-5.5 Pro", eci: 159.35 },
+  origins: {
+    CN: { name: "China", m: "Kimi K2.6 (Moonshot)", eci: 151.60, col: "#c25b5b" },
+    US: { name: "United States", m: "gpt-oss-120b (OpenAI)", eci: 140.79, col: "#6c7a99" },
+    EU: { name: "Europe", m: "Magistral Small 1.1 (Mistral)", eci: 133.18, col: "#4f8a87" }
+  },
+  top10: [["Kimi K2.6", "CN", 151.60], ["Kimi K2.5", "CN", 148.22], ["MiniMax-M2.5", "CN", 147.44], ["GLM-5", "CN", 146.62], ["DeepSeek-V3.2", "CN", 146.46], ["Qwen3-235B Thinking", "CN", 145.81], ["Kimi K2 Thinking", "CN", 145.60], ["DeepSeek-V3.2-Exp", "CN", 145.19], ["GLM-4.7", "CN", 144.61], ["gpt-oss-120b", "US", 140.79], ["Magistral Small 1.1", "EU", 133.18]]
+};
+
+/* The financing web used by the After-the-burst simulation.
+   buf: loss-absorbing buffer, $bn (our illustrative assumption).
+   gpu: GPU and data-centre assets exposed to rental prices, $bn (assumption).
+   Edges: [dependent, counterparty, amount $bn, kind, source]. The dependent loses when the
+   counterparty fails: equity at 85%, loans at (1 - recovery), contracts at the contract-loss share. */
+window.BURST = {
+  nodes: [
+    { id: "vc", l: "Venture investors", g: "fin", buf: 200, x: 80, y: 80 },
+    { id: "pc", l: "Private credit", g: "fin", buf: 120, x: 70, y: 220 },
+    { id: "bond", l: "Bond investors", g: "fin", buf: 400, x: 70, y: 360 },
+    { id: "bank", l: "Banks", g: "fin", buf: 300, x: 70, y: 490 },
+    { id: "orcl", l: "Oracle", g: "infra", buf: 35, gpu: 60, x: 270, y: 150 },
+    { id: "cw", l: "CoreWeave", g: "infra", buf: 8, gpu: 40, x: 270, y: 290 },
+    { id: "spv", l: "Hyperion SPV (Meta, Blue Owl)", g: "infra", buf: 3, gpu: 27, x: 270, y: 420 },
+    { id: "neo", l: "Other neoclouds", g: "infra", buf: 6, gpu: 25, x: 270, y: 540 },
+    { id: "oai", l: "OpenAI", g: "lab", buf: 45, x: 480, y: 110 },
+    { id: "anth", l: "Anthropic", g: "lab", buf: 60, x: 480, y: 260 },
+    { id: "xai", l: "xAI", g: "lab", buf: 12, gpu: 20, x: 480, y: 410 },
+    { id: "msft", l: "Microsoft", g: "hyper", buf: 250, gpu: 150, x: 690, y: 70 },
+    { id: "goog", l: "Alphabet", g: "hyper", buf: 300, gpu: 120, x: 690, y: 190 },
+    { id: "amzn", l: "Amazon", g: "hyper", buf: 220, gpu: 130, x: 690, y: 310 },
+    { id: "meta", l: "Meta", g: "hyper", buf: 180, gpu: 100, x: 690, y: 430 },
+    { id: "nvda", l: "Nvidia", g: "chip", buf: 180, x: 890, y: 120 },
+    { id: "amd", l: "AMD", g: "chip", buf: 25, x: 890, y: 260 },
+    { id: "tsmc", l: "TSMC and memory makers", g: "chip", buf: 150, x: 890, y: 400 },
+    { id: "cnlab", l: "Chinese labs (state-backed)", g: "cn", buf: 40, x: 890, y: 540 },
+    { id: "yotta", l: "Yotta", g: "in", buf: 0.25, gpu: 1.5, x: 470, y: 560 },
+    { id: "iifcl", l: "IIFCL", g: "in", buf: 3, x: 330, y: 640 },
+    { id: "inbank", l: "Indian banks and NBFCs", g: "in", buf: 20, x: 140, y: 640 },
+    { id: "indiaai", l: "IndiaAI Mission", g: "in", buf: 1.2, x: 640, y: 640 }
+  ],
+  edges: [
+    ["msft", "oai", 250, "contract", "goswami26"],
+    ["orcl", "oai", 300, "contract", "oracleOAI"],
+    ["cw", "oai", 22.4, "contract", "cwOAI"],
+    ["nvda", "oai", 30, "equity", "goswami26"],
+    ["amd", "oai", 15, "contract", "own"],
+    ["vc", "oai", 60, "equity", "own"],
+    ["msft", "anth", 30, "contract", "msftAnth"],
+    ["msft", "anth", 5, "equity", "msftAnth"],
+    ["nvda", "anth", 10, "equity", "msftAnth"],
+    ["amzn", "anth", 8, "equity", "crnAmazon"],
+    ["goog", "anth", 20, "contract", "own"],
+    ["vc", "anth", 65, "equity", "anthRaise"],
+    ["vc", "xai", 30, "equity", "own"],
+    ["pc", "xai", 12, "loan", "own"],
+    ["pc", "cw", 35, "loan", "aiDebt3"],
+    ["bank", "cw", 10, "loan", "own"],
+    ["pc", "neo", 25, "loan", "own"],
+    ["bond", "orcl", 45, "loan", "aiDebt2"],
+    ["bank", "orcl", 38, "loan", "aiDebt"],
+    ["bond", "spv", 27, "loan", "aiDebt"],
+    ["tsmc", "nvda", 60, "contract", "own"],
+    ["iifcl", "yotta", 0.4, "loan", "yottaDebt"],
+    ["inbank", "yotta", 0.62, "loan", "yottaDebt"],
+    ["yotta", "indiaai", 0.3, "contract", "own"]
+  ]
 };
 
 /* Token fertility: tokens needed for the same question relative to English.
@@ -91,5 +187,20 @@ window.REGISTER = [
   ["Yotta external debt", "US$1.02bn at Mar 2026 plus US$412m owed to suppliers; IIFCL loan US$400m with hardware as security", "Q3", "yottaDebt"],
   ["Yotta Blackwell cluster", "Over $2bn for 20,736 Blackwell Ultra GPUs (about $96,000 per GPU, all-in)", "Q3 default capex", "yottaBW"],
   ["Hyperscaler server useful lives", "Microsoft and Alphabet 6 years; Meta 5.5; Amazon cut a subset from 6 to 5", "Q1 dial, Q3", "depr"],
-  ["India data centre capacity", "About 1.64 GW (JLL, Jun 2026); 1.75 GW (CBRE, H1 2026)", "Overview", "jll"]
+  ["India data centre capacity", "About 1.64 GW (JLL, Jun 2026); 1.75 GW (CBRE, H1 2026)", "Overview", "jll"],
+  ["Best open-weight models by capability score, May 2026", "Kimi K2.6 151.6 (China); gpt-oss-120b 140.8 (US); Magistral Small 1.1 133.2 (France); best closed GPT-5.5 Pro 159.4", "Q4", "epochGap"],
+  ["Frontier capability gain per year", "About 15.5 ECI points a year since April 2024; 8.3 before", "Q4", "epochPace"],
+  ["Chinese lag behind the US frontier", "7 months on average since 2023", "Q4 context", "epochUSCN"],
+  ["Open-model downloads by origin", "Qwen 942m cumulative vs Llama 476m (Mar 2026); Chinese models passed US models in late July 2025", "Q4", "atom"],
+  ["Qwen share of new model forks", "More than 40% by Aug 2025, against about 15% for Llama", "Q4", "atom"],
+  ["Reported distillation campaigns", "16m+ exchanges via about 24,000 accounts: MiniMax 13m+, Moonshot 3.4m+, DeepSeek 150k+", "Q5", "anthDistill"],
+  ["s1 reasoning model", "Under $50 of compute; 1,000 examples from Gemini; 26 minutes on 16 H100s", "Q5", "s1"],
+  ["Sky-T1 reasoning model", "About $450 to train", "Q5", "skyT1"],
+  ["US remote-access rule", "Restricts remote access to advanced chips; revokes model-weight controls (19 Nov 2026)", "Q5", "bisRemote"],
+  ["Remote Access Security Act", "Passed the House 369-22 in Jan 2026; would treat API and cloud access as an export; stalled in Senate", "Q5", "rasa"],
+  ["OpenAI-Oracle contract", "$300bn over about five years", "Burst", "oracleOAI"],
+  ["OpenAI-CoreWeave contracts", "$22.4bn in total", "Burst", "cwOAI"],
+  ["Anthropic-Microsoft-Nvidia deal", "$30bn Azure commitment; Nvidia up to $10bn and Microsoft up to $5bn of investment", "Burst", "msftAnth"],
+  ["Hyperion SPV bonds", "$27bn at 6.581% due 2049, off Meta's balance sheet; Oracle cut to BBB- in Jul 2026", "Burst", "aiDebt"],
+  ["Dot-com fibre", "About 80 million miles laid; 85-95% unused at the peak", "Burst", "goswami26"]
 ];

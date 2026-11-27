@@ -96,7 +96,7 @@
     const f = frame(el, { W: 760, H: 340, x: xs, y: [ymin, ymax * 1.2], xlog: true, ylog: true, m: { l: 74, r: 20, t: 26, b: 44 }, xlabel: "Queries per month (log scale)", ylabel: "Cost per month (log scale)", xfmt: v => v >= 1e6 ? (v / 1e6) + "m" : (v / 1e3) + "k", yfmt: v => v >= 1e7 ? "₹" + (v / 1e7) + " cr" : v >= 1e5 ? "₹" + (v / 1e5) + " lakh" : "₹" + (v / 1e3) + "k", xticks: [1e4, 1e5, 1e6, 1e7], yticks: T.logTicks(ymin, ymax * 1.2).filter((v, i, a) => a.length < 8 || String(v)[0] === "1") });
     // shaded region where adapting is cheaper
     if (isFinite(r.be) && r.be < xs[1]) {
-      svg("rect", { x: f.x(Math.max(r.be, xs[0])), y: f.m.t, width: f.x(xs[1]) - f.x(Math.max(r.be, xs[0])), height: f.H - f.m.b - f.m.t, fill: "rgba(241,162,34,0.10)" }, f.g);
+      svg("rect", { x: f.x(Math.max(r.be, xs[0])), y: f.m.t, width: f.x(xs[1]) - f.x(Math.max(r.be, xs[0])), height: f.H - f.m.b - f.m.t, fill: "rgba(226,168,75,0.10)" }, f.g);
       text(f, f.x(Math.max(r.be, xs[0])) + 8, f.m.t + 16, "Adapting is cheaper", { "font-size": 12.5, fill: "var(--gold-dark)", "font-weight": 600 });
     }
     const l1 = line(f, sEn, { stroke: "var(--teal)", "stroke-dasharray": "6 5" });
@@ -115,7 +115,7 @@
   }
 
   function path(p, r, s) {
-    let t = `<div class="h">What this setting implies</div>`;
+    let t = `<div class="h">What your settings mean</div>`;
     if (s.lang === "English") {
       t += `In English there is no script premium. At ${fmtQ(s.Q)} queries a month the API costs <b>${inr(r.api)}</b> and an adapted self-hosted model <b>${inr(r.self)}</b>. `;
       t += isFinite(r.be) ? `Self-hosting becomes cheaper above about <b>${fmtQ(r.be)}</b> queries a month. ` : `Self-hosting does not become cheaper at any volume on these settings. `;
@@ -125,7 +125,7 @@
       t += `At a ${num(s.k, 0)}-fold yearly price fall, ${s.lang} users pay what English users paid <b>${num(r.lag, 1)} months</b> earlier. `;
       if (isFinite(r.be)) {
         t += `Adapting an open-weight model to a ratio of ${num(s.fa, 2)} becomes cheaper above <b>${fmtQ(r.be)}</b> queries a month, against ${isFinite(r.beEn) ? fmtQ(r.beEn) : "no volume"} for an English service. `;
-        t += s.Q >= r.be ? `This service is above the threshold: adapting saves about <b>${inr((r.api - r.self) * 12)}</b> a year, before weighing accuracy and the team needed to run it.` : `This service is below the threshold: renting is cheaper unless residency, latency or offline use require self-hosting.`;
+        t += s.Q >= r.be ? `This service is above the threshold: adapting saves about <b>${inr((r.api - r.self) * 12)}</b> a year, before weighing accuracy and the team needed to run it.` : `This service is below the threshold: renting is cheaper unless data residency or latency requires self-hosting.`;
       } else t += `Adapting does not become cheaper at any volume on these settings.`;
       t += ` On IndicDBBench, ${s.lang} questions were answered ${F.drop[s.lang]} points less accurately than English ones.`;
     }

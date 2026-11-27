@@ -52,8 +52,8 @@
       if (t <= W + 1e-9) ptsA.push([t, v]);
       if (t >= W - 1e-9 && t <= Tm + 1e-9) ptsB.push([t, v]);
     }
-    if (ptsA.length > 1) area(f, ptsA, 0, { fill: "rgba(98,13,60,0.22)" });
-    if (ptsB.length > 1) area(f, ptsB, 0, { fill: "rgba(241,162,34,0.28)" });
+    if (ptsA.length > 1) area(f, ptsA, 0, { fill: "rgba(154,74,112,0.22)" });
+    if (ptsB.length > 1) area(f, ptsB, 0, { fill: "rgba(226,168,75,0.28)" });
     const L = line(f, ptsAll, { stroke: "var(--wine)" });
     T.drawIn(L, 700);
     // markers
@@ -104,12 +104,12 @@
 
   function pathway(r, s) {
     const anthYears = isFinite(r.R0) ? r.R0 / ANTH_M : Infinity;
-    let t = `<div class="h">What this setting implies</div>`;
+    let t = `<div class="h">What your settings mean</div>`;
     t += `The price this capability can command halves every <b>${num(r.half, 1)} months</b>. `;
     if (r.W <= 0) {
       t += `Because the model launches ${s.b} months behind the frontier and open weights arrive within ${s.L}, it is <b>never ahead of free alternatives</b>. It earns only the commodity margin of ${pct(s.mc)}. To repay ${usd(s.C)} (${inr(s.C * 1e6 * fx.INR)}) it needs launch-month revenue of <b>${usd(r.R0)}</b>, or <b>${inr(r.annual * 1e6 * fx.INR)}</b> a year annualised`;
       t += isFinite(r.annual) ? `, which is ${num(r.annual * 1e6 * fx.INR / 1e7 / INDIAAI, 1)} times the IndiaAI Mission's total outlay of ₹10,372 crore. ` : ". ";
-      t += `A run like this needs a reason other than selling general capability: a language, domain or security need that open-weight models do not meet.`;
+      t += `A run like this needs a reason other than selling general capability: a language or security need that open-weight models do not meet.`;
     } else {
       t += `The model has a <b>${num(r.W, 0)}-month premium window</b>, in which it earns ${pct(r.shareW)} of its lifetime gross profit. To repay ${usd(s.C)} it needs <b>${usd(r.R0)}</b> in its first month (${usd(r.annual)} annualised). `;
       if (anthYears < 0.25) t += `That is ${pct(anthYears, 1)} of Anthropic's monthly revenue at its October 2026 run rate, and ${pct(r.R0 / OAI_M, 1)} of OpenAI's reported run rate: within reach for a leading lab. `;
@@ -141,7 +141,7 @@
     };
     svg("circle", { cx, cy, r: R, fill: "none", stroke: "var(--ink-08)", "stroke-width": 30 }, ringEl);
     const gens = Math.ceil(life / s.T);
-    const cols = ["#620d3c", "#2f6b6b"];
+    const cols = ["#9a4a70", "#4f8a87"];
     for (let i = 0; i < gens; i++) {
       const m0 = i * s.T, m1 = Math.min(life, (i + 1) * s.T);
       arc(m0 + 0.25, m1 - 0.25, R, 30, cols[i % 2], 0.35);

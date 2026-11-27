@@ -151,7 +151,7 @@
     if (s.conf < 0.7) dconf -= 0.3;                // distress feeds on itself (B3)
     const conf = Math.max(0.15, Math.min(1.3, s.conf + dconf * dt));
     // compute capacity: capex buys more each year as hardware improves; old capacity retires
-    const add = 0.42 * (capex / SIM0.capex0) * Math.pow(1.3, yrs) * (1 - p.grid) * dt;
+    const add = 0.42 * (capex / SIM0.capex0) * Math.pow(1.4, yrs) * (1 - p.grid) * dt;
     const K = s.K + add - 0.14 * s.K * dt;
     // compute demand: tracks revenue, less efficiency gains (B2)
     const D = (rev / SIM0.rev0) * Math.pow(1 - p.e, yrs + dt);
@@ -181,5 +181,113 @@
     return { q, capG, revOK, crashed, strained };
   }
 
-  root.M = { q1, q2, q3, price, SIM0, simInit, simStep, simRun, simClassify };
+  /* ------------------------------------------------------------------
+     Q4  Open weights: the origin penalty
+     allow  {CN,US,EU} true if usable
+     freeze {CN,US,EU} true if that origin stops releasing
+     india  ECI of an Indian open model, or 0 for none
+     pace   ECI points the frontier gains per year
+     t      years after the May 2026 snapshot
+     ------------------------------------------------------------------ */
+  function q4(p, OPEN) {
+    const F = OPEN.frontier.eci + p.pace * p.t;
+    const at = c => OPEN.origins[c].eci + (p.freeze[c] ? 0 : p.pace * p.t);
+    let bestAll = -Infinity, bestOk = -Infinity, bestOkC = null, bestAllC = null;
+    Object.keys(OPEN.origins).forEach(c => {
+      const v = at(c);
+      if (v > bestAll) { bestAll = v; bestAllC = c; }
+      if (p.allow[c] && v > bestOk) { bestOk = v; bestOkC = c; }
+    });
+    if (p.india > 0) {
+      const v = p.india + (p.indiaFreeze ? 0 : p.pace * p.t);
+      if (v > bestAll) { bestAll = v; bestAllC = "IN"; }
+      if (v > bestOk) { bestOk = v; bestOkC = "IN"; }
+    }
+    const m = pts => isFinite(pts) ? pts / p.pace * 12 : Infinity;
+    return { F, bestAll, bestOk, bestOkC, bestAllC, gapAll: F - bestAll, gapOk: F - bestOk, monthsAll: m(F - bestAll), monthsOk: m(F - bestOk), penalty: m(bestAll - bestOk), at };
+  }
+
+  /* ------------------------------------------------------------------
+     Q5  Distillation: the cost of copying through an API
+     E exchanges; tin, tout tokens per exchange; pin, pout $ per million tokens
+     A accounts used; cA $ cost per account (fraud, KYC evasion); d share banned before use
+     rl exchanges per account per day; N active parameters of the student (billions)
+     ep epochs; gpu $ per GPU-hour; mfu model FLOP utilisation; C teacher training cost ($m)
+     tput tokens/s per GPU if the teacher is an open-weight model run on own GPUs
+     ------------------------------------------------------------------ */
+  function q5(p) {
+    const tokens = p.E * (p.tin + p.tout);
+    const api = p.E * (p.tin * p.pin + p.tout * p.pout) / 1e6;
+    const accts = p.A / Math.max(0.01, 1 - p.d);
+    const acct = accts * p.cA;
+    const days = p.E / Math.max(1, p.A * (1 - p.d) * p.rl);
+    const flop = 6 * p.N * 1e9 * tokens * p.ep;
+    const gpuh = flop / (989e12 * p.mfu * 3600);
+    const train = gpuh * p.gpu;
+    const extract = api + acct;
+    const total = extract + train;
+    const openGen = tokens / (p.tput * 3600) * p.gpu; // generating the same data from an open-weight teacher
+    return { tokens, api, acct, accts, days, flop, gpuh, train, extract, total, ratio: total / (p.C * 1e6), openGen, openTotal: openGen + train };
+  }
+
+  /* ------------------------------------------------------------------
+     After the burst: a default cascade over the financing web.
+     Returns the rounds of the cascade for animation and the end state.
+     ------------------------------------------------------------------ */
+  const CAP = { oai: 0.25, anth: 0.15, xai: 0.06, orcl: 0.08, cw: 0.05, neo: 0.04, spv: 0.03 };
+  function burst(p, B) {
+    const st = {};
+    B.nodes.forEach(n => st[n.id] = { n, loss: 0, failed: false, round: null });
+    const lgd = { equity: 0.85, loan: 1 - p.rec, contract: p.cl };
+    let drop = 0;
+    const rounds = [];
+    const ev = [];
+    const hit = (id, amt, why, from) => { st[id].loss += amt; ev.push({ id, amt, why, from }); };
+    // trigger
+    const sev = p.sev;
+    if (p.trig === "lab") hit(p.lab, sev * 1.25 * st[p.lab].n.buf, "revenue falls short of plan");
+    if (p.trig === "credit") ["cw", "neo", "orcl", "xai", "spv", "yotta"].forEach(id => {
+      const need = B.edges.filter(e => e[1] === id && e[3] === "loan").reduce((a, e) => a + e[2], 0) * 0.3;
+      hit(id, sev * need, "cannot refinance maturing debt");
+    });
+    if (p.trig === "demand") [["oai", 55], ["anth", 50], ["xai", 15]].forEach(([id, v]) => hit(id, sev * v, "AI revenue falls across the market"));
+    if (p.trig === "eff") drop = 0.5 * sev;
+    const priceHit = (dd, label) => {
+      if (dd <= 0) return;
+      B.nodes.forEach(n => { if (n.gpu && !st[n.id].failed) hit(n.id, n.gpu * dd * 0.5, label); });
+    };
+    priceHit(drop, "GPU rental prices fall");
+    rounds.push({ r: 0, ev: ev.splice(0), failed: [], drop });
+    for (let r = 1; r <= 10; r++) {
+      const newly = B.nodes.filter(n => !st[n.id].failed && st[n.id].loss > n.buf).map(n => n.id);
+      if (!newly.length) break;
+      newly.forEach(id => { st[id].failed = true; st[id].round = r; });
+      let dd = 0;
+      newly.forEach(id => {
+        B.edges.filter(e => e[1] === id).forEach(e => { if (!st[e[0]].failed) hit(e[0], e[2] * lgd[e[3]], (e[3] === "loan" ? "loan to " : e[3] === "equity" ? "stake in " : "contracts with ") + st[id].n.l, id); });
+        if (CAP[id]) dd += p.fire * CAP[id];
+      });
+      const before = drop; drop = Math.min(0.85, drop + dd);
+      priceHit(drop - before, "GPU rental prices fall");
+      rounds.push({ r, ev: ev.splice(0), failed: newly, drop });
+    }
+    // summary
+    const groups = {};
+    B.nodes.forEach(n => { groups[n.g] = groups[n.g] || { loss: 0, failed: 0, n: 0 }; groups[n.g].loss += Math.min(st[n.id].loss, n.buf * 1.5); groups[n.g].n++; if (st[n.id].failed) groups[n.g].failed++; });
+    const failed = B.nodes.filter(n => st[n.id].failed);
+    const strandedGPU = failed.reduce((a, n) => a + (n.gpu || 0), 0) + ["oai", "anth", "xai"].filter(id => st[id].failed).reduce((a, id) => a + CAP[id] * 400, 0);
+    const finStress = ["pc", "bond", "bank", "vc"].reduce((a, id) => a + st[id].loss / st[id].n.buf, 0) / 4;
+    const hyperHealth = ["msft", "goog", "amzn", "meta"].reduce((a, id) => a + Math.max(0, 1 - st[id].loss / st[id].n.buf), 0) / 4;
+    const labsFailed = ["oai", "anth", "xai"].filter(id => st[id].failed).length;
+    const infraFailed = ["orcl", "cw", "spv", "neo"].filter(id => st[id].failed).length;
+    const alt = {
+      consolidate: Math.min(1, hyperHealth * (0.25 + 0.2 * (labsFailed + infraFailed))),
+      state: Math.min(1, finStress * 2.2 + (st.bank.loss > 30 ? 0.2 : 0)),
+      commons: Math.min(1, 0.2 + 0.25 * labsFailed + drop * 0.6),
+      fragment: Math.min(1, 0.15 + 0.22 * labsFailed + (p.trig === "eff" ? 0.15 : 0))
+    };
+    return { st, rounds, drop, groups, failed, strandedGPU, finStress, hyperHealth, labsFailed, infraFailed, alt };
+  }
+
+  root.M = { q1, q2, q3, q4, q5, burst, price, SIM0, simInit, simStep, simRun, simClassify };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -28,7 +28,7 @@
   const sfd = $("#sfd");
   const defs = svg("defs", {}, sfd);
   const mk = svg("marker", { id: "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
-  svg("path", { d: "M0,0 L10,5 L0,10 z", fill: "rgba(23,20,19,.55)" }, mk);
+  svg("path", { d: "M0,0 L10,5 L0,10 z", fill: "rgba(45,41,38,.55)" }, mk);
 
   const N = {
     A: { t: "stock", x: 40, y: 40, w: 160, h: 64, nm: "Adoption", f: s => pct(s.A), lv: s => s.A },
@@ -87,7 +87,7 @@
     if (n.t === "stock") {
       const g = svg("g", { class: "stock" }, gNodes);
       svg("rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 6 }, g);
-      const fill = svg("rect", { class: "fill", x: n.x + 2, y: n.y + n.h - 2, width: n.w - 4, height: 0, rx: 4, fill: "rgba(98,13,60,0.14)" }, g);
+      const fill = svg("rect", { class: "fill", x: n.x + 2, y: n.y + n.h - 2, width: n.w - 4, height: 0, rx: 4, fill: "rgba(154,74,112,0.14)" }, g);
       const nm = svg("text", { class: "nm", x: n.x + 10, y: n.y + 24 }, g); nm.textContent = n.nm;
       const nv = svg("text", { class: "nv", x: n.x + 10, y: n.y + 46 }, g);
       nodeEls[k] = { fill, nv };
@@ -128,7 +128,7 @@
     Object.values(pipes).forEach(p => {
       p.off -= p.rate * 160;
       p.dash.setAttribute("stroke-dashoffset", p.off);
-      p.dash.setAttribute("stroke", p.rate < -0.002 ? "#f3b4b4" : "#fff");
+      p.dash.setAttribute("stroke", p.rate < -0.002 ? "#f5c9c9" : "#fff");
     });
     if (!RM) requestAnimationFrame(flowLoop);
   })();
@@ -179,14 +179,14 @@
     qd.innerHTML = "";
     const x25 = QX(0.25), y85 = QY(0.85);
     const quads = [
-      [x25, 20, 380 - x25, y85 - 20, "I · Continued acceleration", "rgba(47,107,107,.10)"],
-      [x25, y85, 380 - x25, 260 - y85, "II · Capability without revenue", "rgba(184,116,10,.10)"],
-      [40, 20, x25 - 40, y85 - 20, "III · Leaner, stable", "rgba(74,90,122,.10)"],
-      [40, y85, x25 - 40, 260 - y85, "IV · Correction", "rgba(98,13,60,.10)"]
+      [x25, 20, 380 - x25, y85 - 20, "I · Continued acceleration", "rgba(79,138,135,.10)"],
+      [x25, y85, 380 - x25, 260 - y85, "II · Capability without revenue", "rgba(185,131,48,.10)"],
+      [40, 20, x25 - 40, y85 - 20, "III · Leaner, stable", "rgba(108,122,153,.10)"],
+      [40, y85, x25 - 40, 260 - y85, "IV · Correction", "rgba(154,74,112,.10)"]
     ];
-    quads.forEach(([x, y, w, hh, l, c]) => { svg("rect", { x, y, width: w, height: hh, fill: c }, qd); const t = svg("text", { x: x + 6, y: y + 15, "font-size": 11.5, "font-weight": 600, fill: "rgba(23,20,19,.7)" }, qd); t.textContent = l; });
-    const xl = svg("text", { x: 210, y: 290, "text-anchor": "middle", "font-size": 12, fill: "rgba(23,20,19,.6)" }, qd); xl.textContent = "Capability growth per year →";
-    const yl = svg("text", { x: 14, y: 140, "text-anchor": "middle", "font-size": 12, fill: "rgba(23,20,19,.6)", transform: "rotate(-90 14 140)" }, qd); yl.textContent = "Revenue cover ÷ investors' hurdle →";
+    quads.forEach(([x, y, w, hh, l, c]) => { svg("rect", { x, y, width: w, height: hh, fill: c }, qd); const t = svg("text", { x: x + 6, y: y + 15, "font-size": 11.5, "font-weight": 600, fill: "rgba(45,41,38,.7)" }, qd); t.textContent = l; });
+    const xl = svg("text", { x: 210, y: 290, "text-anchor": "middle", "font-size": 12, fill: "rgba(45,41,38,.6)" }, qd); xl.textContent = "Capability growth per year →";
+    const yl = svg("text", { x: 14, y: 140, "text-anchor": "middle", "font-size": 12, fill: "rgba(45,41,38,.6)", transform: "rotate(-90 14 140)" }, qd); yl.textContent = "Revenue cover ÷ investors' hurdle →";
     const pts = s.hist.map(d => { const yrs = d.t - S0.t0; return [QX(Math.pow(d.cap, 1 / yrs) - 1), QY((d.rev / d.capex) / d.req)]; });
     if (pts.length > 1) svg("path", { d: pts.map((p, i) => (i ? "L" : "M") + p[0] + "," + p[1]).join(""), fill: "none", stroke: "var(--ink-40)", "stroke-width": 1.5, "stroke-dasharray": "3 3" }, qd);
     pts.forEach((p, i) => svg("circle", { cx: p[0], cy: p[1], r: i === pts.length - 1 ? 7 : 2.5, fill: i === pts.length - 1 ? "var(--gold)" : "var(--ink-40)", stroke: i === pts.length - 1 ? "var(--ink)" : "none", "stroke-width": 1.5 }, qd));
@@ -196,7 +196,7 @@
   const QN = { I: "Quadrant I: capability advances and revenue arrives", II: "Quadrant II: capability advances but revenue disappoints", III: "Quadrant III: capability plateaus but revenue is adequate", IV: "Quadrant IV: capability plateaus and revenue disappoints" };
   function narrative(s, done) {
     const el = $("#sim-path");
-    if (!s.hist.length) { el.innerHTML = `<div class="h">What this pathway implies</div>Press <b>Run</b> to play the cycle forward, or <b>Step</b> to move one quarter at a time. The text here will describe the pathway and what it means for Indian users, owners and lenders as it unfolds.`; return; }
+    if (!s.hist.length) { el.innerHTML = `<div class="h">What this pathway means</div>Press <b>Run</b> to play the cycle forward, or <b>Step</b> to move one quarter at a time. The text here will describe the pathway and what it means for Indian users and lenders as it unfolds.`; return; }
     const c = M.simClassify(s, ctl.state);
     const at = y => s.hist.find(d => Math.abs(d.t - y) < 0.01) || s;
     const p30 = at(2030.75);
