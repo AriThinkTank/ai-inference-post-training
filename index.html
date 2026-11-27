@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/app.css?v=13">
+<link rel="stylesheet" href="assets/css/app.css?v=15">
 </head>
 <body>
 
@@ -30,10 +30,11 @@
     <button class="tab-btn" role="tab" data-tab="silicon"><span class="n">3</span>Silicon risk</button>
     <button class="tab-btn" role="tab" data-tab="openw"><span class="n">4</span>Open weights</button>
     <button class="tab-btn" role="tab" data-tab="distil"><span class="n">5</span>Distillation</button>
-    <button class="tab-btn" role="tab" data-tab="pathways"><span class="n">6</span>Cycle simulator</button>
-    <button class="tab-btn" role="tab" data-tab="burst"><span class="n">7</span>After the burst</button>
-    <button class="tab-btn" role="tab" data-tab="recs"><span class="n">8</span>Recommendations</button>
-    <button class="tab-btn" role="tab" data-tab="method"><span class="n">9</span>Method and data</button>
+    <button class="tab-btn" role="tab" data-tab="memory"><span class="n">6</span>Memory chips</button>
+    <button class="tab-btn" role="tab" data-tab="pathways"><span class="n">7</span>Cycle simulator</button>
+    <button class="tab-btn" role="tab" data-tab="burst"><span class="n">8</span>After the burst</button>
+    <button class="tab-btn" role="tab" data-tab="recs"><span class="n">9</span>Recommendations</button>
+    <button class="tab-btn" role="tab" data-tab="method"><span class="n">10</span>Method and data</button>
   </div>
   <div class="progress"></div>
 </nav>
@@ -86,6 +87,13 @@
           <p class="small muted">The campaigns Anthropic reported in February 2026 would have cost about <b data-v="q5.cost"></b>: about <b data-v="q5.ratio"></b> of a frontier training run.</p>
           <span class="go">Open the model →</span>
         </a>
+        <a class="card qcard" href="#memory" data-go="memory">
+          <div class="qn">QUESTION 6 · MEMORY CHIPS</div>
+          <h3>When AI buys up the world's memory chips, what happens to the phones and cars India makes and buys, and what changes as China's memory makers catch up?</h3>
+          <svg class="mini" id="mini7" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <p class="small muted">Memory prices roughly quadrupled in a year. Memory is now close to half the cost of a budget phone, and China's CXMT has gone from 4% to 10% of DRAM revenue.</p>
+          <span class="go">Open the model →</span>
+        </a>
         <a class="card qcard sim" href="#burst" data-go="burst">
           <div class="qn"><span class="tag">SIMULATION</span> AFTER THE BURST</div>
           <h3>If the AI bubble bursts, how do losses travel through the financing web, and what can India and the world build afterwards?</h3>
@@ -128,6 +136,7 @@
         <div class="note wine"><strong>From shelf life to scripts.</strong> If a trained model's premium lasts only months, an Indian model cannot repay its training cost by selling general capability. Its case rests on something open models do not supply. Efficient handling of Indian scripts is one candidate, which Question 2 measures.</div>
         <div class="note"><strong>From scripts to open weights.</strong> Adapting a model for Indian languages starts from someone's open weights. Question 4 asks whose, and what happens if a source closes.</div>
         <div class="note teal"><strong>From open weights to distillation.</strong> Chinese open models lead partly because their makers can learn from frontier APIs. Question 5 prices that copying, and shows why chip controls miss it.</div>
+        <div class="note teal"><strong>From GPUs to memory.</strong> The GPUs in Question 3 are half memory by cost. Question 6 follows that memory back to the wafers it shares with phones and cars, and to the countries that make it.</div>
         <div class="note"><strong>From silicon risk to the burst.</strong> Question 3 looks at a single GPU and its lender. The burst simulation follows the losses across the whole financing web, and asks what India could build from what is left.</div>
       </div>
     </div>
@@ -630,7 +639,122 @@
           </div></details>
         </div>
       </div>
-      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="openw">← Question 4</button><button class="btn" data-go="pathways">Cycle simulator →</button></div>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="openw">← Question 4</button><button class="btn" data-go="memory">Question 6: Memory chips →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     Q6 MEMORY
+     ===================================================================== -->
+<section class="tab" id="memory" role="tabpanel">
+  <div class="band">
+    <div class="wrap">
+      <div class="kicker">Question 6 · Memory chips</div>
+      <h2 class="h-q">When AI buys up the world's memory chips, what happens to the phones and cars India makes and buys, and what changes as China's memory makers catch up?</h2>
+      <div class="answer">
+        <div class="lbl">The short answer</div>
+        <p>Memory chips used to be a commodity with a boom-and-bust cycle. AI has turned them into a bottleneck. Every AI accelerator carries stacks of high-bandwidth memory (HBM), roughly half of its component cost (<span data-cite="epochB200">Epoch</span>). HBM is cut from the same wafers as the memory in phones, laptops and cars, and needs about three times as much wafer per bit (<span data-cite="micron3x">Micron</span>). As Samsung, SK hynix and Micron move wafers to HBM, ordinary memory gets scarce: contract prices roughly quadrupled between late 2025 and late 2026. In India, memory is now close to half the cost of a budget phone, and sales of phones under ₹15,000 fell 45% (<span data-cite="bsPhones">Business Standard</span>). If AI keeps buying, our model has AI's share of the big three's DRAM wafers rising to about <b data-v="mem.h30"></b> by 2030, which keeps memory dear. An AI correction in early 2028 would flip the shortage into a glut, with prices about <b data-v="mem.cut"></b> lower by 2030. China's CXMT, already 10% of DRAM revenue, is the main force that could bring prices down for buyers like India, and that makes how the US treats Chinese memory an Indian question too.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="kicker">Who feels the squeeze</div>
+      <h3 class="h2">AI, phones, PCs and cars all draw on the same wafers</h3>
+      <div class="grid g3" style="margin-top:14px">
+        <div class="card flat"><h3>AI accelerators</h3><p class="small">HBM is about 45% of the component cost of an Nvidia B200 (<span data-cite="epochB200">Epoch</span>), and estimates for Rubin run near 60% (<span data-cite="wingMem">Wing VC</span>). SK hynix says its DRAM and HBM output is effectively sold out for the next three years (<span data-cite="skhQ3">Korea Times</span>).</p></div>
+        <div class="card flat"><h3>Phones</h3><p class="small">Memory makes up about 43% of a budget phone's components (Counterpoint), and nearly 60% below $400 (<span data-cite="omdiaPhone">Omdia</span>). Average phone prices in India rose 16–21% in 2026, and phones under ₹15,000, about a third of the market, sold 45% fewer units (<span data-cite="bsPhones">Business Standard</span>).</p></div>
+        <div class="card flat"><h3>PCs and laptops</h3><p class="small">TrendForce expects PC DRAM contract prices to rise another 13–18% in Q4 2026, after 18–23% in Q3 (<span data-cite="tfQ4">report</span>). Gartner projects average PC prices up about 17% in 2026.</p></div>
+        <div class="card flat"><h3>Cars</h3><p class="small">A connected car in 2026 needs roughly 278 GB of memory (<span data-cite="eeAuto">EE Times</span>, single source). Three makers supply 88% of automotive DRAM. Tesla has said the shortage will affect its 2026 production; S&P Global expects most carmakers to cope (<span data-cite="spAuto">S&P Global</span>).</p></div>
+        <div class="card flat"><h3>Korea's economy</h3><p class="small">Chips were 49% of South Korea's exports in October 2026, up from 26% a year earlier (<span data-cite="krExports">Korea Times</span>). SK hynix earned an 80% operating margin in Q3 2026 (<span data-cite="skhQ3">Korea Times</span>).</p></div>
+        <div class="card flat"><h3>China's makers</h3><p class="small">CXMT's share of DRAM revenue rose from about 4% to 10% in a year (Counterpoint). Its Shanghai listing in July 2026 raised about ¥58 billion (<span data-cite="cxmtCnbc">CNBC</span>). YMTC reached 14% of NAND flash shipments, passing Kioxia (<span data-cite="ymtc">Tom's Hardware</span>).</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <div class="kicker">The geopolitics of memory</div>
+          <h3 class="h2">Two countries make almost all of it, and China is catching up</h3>
+          <p>Memory is more concentrated than almost any other part of the AI stack. Samsung and SK hynix are Korean, Micron is American, and between them they hold about 87% of DRAM revenue and all of the HBM that matters. In December 2024 the US required licences for selling advanced HBM to China (<span data-cite="bisHBM">BIS</span>), which cut Chinese AI chip makers off from the best memory and pushed China to build its own.</p>
+          <p>That push is working faster in ordinary memory than in HBM. CXMT has started small-batch production of HBM3E, which analysts put one to two generations behind the HBM4 now shipping to Nvidia (<span data-cite="cxmtCnbc">CNBC</span>). In ordinary DRAM, it gained share partly because the big three moved their own wafers to HBM. The South China Morning Post calls CXMT and YMTC the twin pillars of China's memory self-sufficiency drive, and notes early signs that the market is cooling (<span data-cite="scmpMem">SCMP</span>). CXMT's status on US lists has changed more than once in 2026, and Congress has a bill to tighten the rules further (<span data-cite="cxmtLists">report</span>).</p>
+        </div>
+        <div>
+          <div class="kicker">The economics of memory</div>
+          <h3 class="h2">A boom-and-bust business that AI has stretched further</h3>
+          <p>Memory prices have always swung hard. In late 2022 DRAM prices fell more than 30% in each of two quarters, Samsung's profits almost vanished and Micron lost over $2 billion in a quarter (<span data-cite="memBust">Fortune</span>). Then AI arrived. Contract prices rose 80–90% in the first quarter of 2026 alone (<span data-cite="tfQ4">report</span>).</p>
+          <p>The pattern that ends booms is still there. Fabs ordered at high prices come on stream two or three years later. TrendForce has already warned that prices could start falling in 2028 (<span data-cite="tf2028">report</span>), and Chinese makers are adding capacity regardless of the cycle. India sits at the receiving end of both swings: it buys almost all its memory, and the only memory plant in the country, Micron's at Sanand, packages and tests chips made from wafers produced elsewhere (<span data-cite="micronSanand">Micron</span>).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <div class="kicker">How we worked it out</div>
+          <h3 class="h2">A tug-of-war over wafers, played out quarter by quarter</h3>
+          <ol class="steps">
+            <li><strong>Count the wafers.</strong> Split the world's DRAM wafers between the big three and Chinese makers, and let both grow at their own pace.</li>
+            <li><strong>Give AI its slice.</strong> HBM takes a share of the big three's wafers that grows with AI's demand, and needs about three times as much wafer per bit.</li>
+            <li><strong>See what's left.</strong> The rest makes ordinary memory. Compare that supply with demand from phones, PCs, cars and ordinary servers, and let the price respond.</li>
+            <li><strong>Follow it to India.</strong> Turn the price into the cost of a budget phone, then into phones sold.</li>
+          </ol>
+        </div>
+        <div><div class="fb" data-fb="mem"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="lab" id="mem-lab">
+        <div class="lab-head">
+          <div class="t">Try it: run the wafer tug-of-war to 2030</div>
+          <div class="sim-top"><span class="clock" id="mem-clock">Q4 2026</span><button class="btn" id="mem-run" type="button">▶ Run to 2030</button><button class="btn ghost" id="mem-step" type="button">Step</button><button class="btn ghost" id="mem-reset" type="button">Reset</button></div>
+        </div>
+        <div class="lab-body wide-ctrl">
+          <div class="controls" id="mem-ctl">
+            <div class="ctl"><label>Pathways</label><div class="presets" id="mem-presets"></div></div>
+          </div>
+          <div class="stage">
+            <div class="mem-top">
+              <div><svg id="mem-wafer" aria-label="A DRAM wafer coloured by who its chips go to"></svg><div class="legend" id="mem-wlegend" style="flex-direction:column;gap:4px"></div></div>
+              <div><div class="readouts" id="mem-ro"></div></div>
+            </div>
+            <div class="grid g2" style="gap:16px; margin-top:8px">
+              <svg id="mem-price" aria-label="Ordinary DRAM price, history and projection"></svg>
+              <svg id="mem-share" aria-label="HBM share of wafers, Chinese share of ordinary DRAM and memory share of a budget phone"></svg>
+            </div>
+            <p class="chart-cap">The wafer shows how the world's DRAM wafers are split in the quarter on the clock. Dashed lines show where the pathway is heading; solid lines show how far it has run.</p>
+            <div class="pathway" id="mem-path"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band deep">
+    <div class="wrap narrow">
+      <div class="kicker">What this means for India</div>
+      <h3 class="h2">India can't make the wafers, but it can choose how it buys memory</h3>
+      <p>Building a DRAM fab is out of reach for now: the know-how sits with four companies, and the equipment is exactly what export controls target. The useful choices are elsewhere. Phone and PC makers producing under India's incentive schemes need longer supply contracts, and a way to share the risk of price spikes, so that a memory shortage doesn't wipe out the budget segment again. Micron's Sanand plant gives India a foothold in packaging and testing. The next step is the advanced packaging that HBM needs, where the value is growing fastest.</p>
+      <p>The harder choice is about Chinese memory. If CXMT keeps growing, it will be the main source of cheaper memory for budget devices. If the US and its partners bar Chinese memory from products sold in their markets, Indian exporters will have to avoid it while domestic sellers could still use it. Run the "Catch-up, and a ban outside China" pathway to see the price gap that would open up. India is better off deciding its rules before that gap appears than after.</p>
+      <div class="chipnote"><b>Where chips and software come in.</b> Memory is where the hardware race is now hardest. Nvidia's newer chips each carry more HBM, and each HBM generation needs more wafer per bit. Software can ease the squeeze: techniques that shrink a model's memory use, such as quantisation and smaller caches, mean fewer HBM stacks per answer. They don't change the wafer arithmetic for phones and cars.</div>
+      <details class="more" style="margin-top:16px"><summary>Where this model could be wrong</summary><div>
+        <ul class="clean">
+          <li>The price index tracks ordinary DRAM contract prices; NAND flash follows its own cycle, and YMTC's rise matters more there.</li>
+          <li>Starting shares, bit growth, demand growth and the price sensitivity are our assumptions <span class="g g-own">own</span>, set to match the 2026 price path. Several sources disagree on market shares by a few points.</li>
+          <li>The budget-phone numbers assume the rest of a phone's cost stays the same, and that 40% of higher costs reach shoppers.</li>
+          <li>Chinese capacity could grow faster or slower than any slider allows, depending on state funding and on tool controls that are hard to predict.</li>
+        </ul>
+      </div></details>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="distil">← Question 5</button><button class="btn" data-go="pathways">Cycle simulator →</button></div>
     </div>
   </div>
 </section>
@@ -704,7 +828,7 @@
           <p class="small muted" style="margin-top:10px">Starting values: capital spending $730bn a year (<span data-cite="capex">tracker</span>); AI revenue $200bn a year, our estimate from reported run rates <span class="g g-own">own</span>; investors' hurdle rises from 0.27 to 0.75 of capital spending covered by revenue, after Bain's estimate that about $2tn of revenue is needed by 2030 (cited in <span data-cite="goswami26">Goswami 2026</span>). The model is a teaching tool for comparing pathways. Its numbers are not forecasts.</p>
         </div>
       </div>
-      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="distil">← Question 5</button><button class="btn" data-go="burst">After the burst →</button></div>
+      <div class="nextprev" style="margin-top:22px"><button class="btn ghost" data-go="memory">← Question 6</button><button class="btn" data-go="burst">After the burst →</button></div>
     </div>
   </div>
 </section>
@@ -904,6 +1028,9 @@
       <details class="more"><summary>Question 5: the copy-cost equations</summary><div>
         <p>Extraction cost = exchanges × (1,500 input tokens × input price + output tokens × output price) + accounts ÷ (1 − ban rate) × cost per account. Student training compute = 6 × active parameters × tokens × 2 epochs, at 40% of an H100's 989 TFLOP/s peak. Defaults: 16 million exchanges and 24,000 accounts (Anthropic, as reported) <span class="g g-B">B</span>; 4,000 output tokens, $20 per million output tokens, $20 per account, 30% ban rate, 100 exchanges per account a day, a 32-billion-active-parameter student, $3 per GPU-hour <span class="g g-own">own</span>. The open-teacher route generates the same tokens at 2,000 tokens per second per GPU on IndiaAI GPUs at ₹92 an hour.</p>
       </div></details>
+      <details class="more"><summary>Question 6: the wafer tug-of-war</summary><div>
+        <p>Quarterly from Q4 2026 to Q4 2030. Wafers: big three 0.88, Chinese makers 0.12 of the starting total <span class="g g-own">own</span>. HBM wafers start at 23% of the big three's (TrendForce, via reports) <span class="g g-C">C</span>, grow with AI demand and scale with the trade ratio r (Micron: about 3) <span class="g g-B">B</span>, phased in to the chosen value by 2028. Bits per wafer grow 15% a year for the big three and 12% for Chinese makers from 0.75, slowed by tool controls <span class="g g-own">own</span>. Ordinary demand grows 15% a year with a price response of −0.25 <span class="g g-own">own</span>. Price = 402 × (demand ÷ supply)<sup>2.5</sup>, with late 2025 = 100 and history from reported quarterly contract-price changes <span class="g g-C">C</span>. The big three's capacity grows at the chosen rate, plus extra when prices two years earlier were high. A correction halves AI's HBM demand and cuts ordinary demand 10%. Budget phone: memory 17.5% of build cost at index 100; 40% of cost increases reach retail; sales elasticity −2.5 <span class="g g-own">own</span>, checked against the 16–21% price rise and 45% volume fall reported for India.</p>
+      </div></details>
       <details class="more"><summary>After the burst: the network and its links</summary><div>
         <p>Firms fail when cumulative losses exceed their buffer. Losses pass from a failed firm to those exposed to it: equity at 85%, loans at (1 − recovery), contracts at the contract-loss share. When a firm fails, the compute it held or had contracted for is dumped, cutting GPU rents by the fire-sale intensity times its market share (OpenAI 25%, Anthropic 15%, Oracle 8%, xAI 6%, CoreWeave 5%, other neoclouds 4%, Hyperion 3%, capped at 85%) <span class="g g-own">own</span>. Firms holding GPUs lose half the rent fall times their GPU assets. The alternative weights are simple scores based on which groups lost most. Links and their sources:</p>
         <div class="tbl-wrap"><table class="data" id="bu-edges"><thead><tr><th>Exposed firm</th><th>Exposed to</th><th>Amount</th><th>Type</th><th>Source</th></tr></thead><tbody></tbody></table></div>
@@ -946,19 +1073,20 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=13"></script>
-<script src="assets/js/core.js?v=13"></script>
-<script src="assets/js/models.js?v=13"></script>
-<script src="assets/js/overview.js?v=13"></script>
-<script src="assets/js/q1.js?v=13"></script>
-<script src="assets/js/q2.js?v=13"></script>
-<script src="assets/js/q3.js?v=13"></script>
-<script src="assets/js/q4.js?v=13"></script>
-<script src="assets/js/q5.js?v=13"></script>
-<script src="assets/js/sim.js?v=13"></script>
-<script src="assets/js/burst.js?v=13"></script>
-<script src="assets/js/recs.js?v=13"></script>
-<script src="assets/js/formulas.js?v=13"></script>
-<script src="assets/js/lifecycle.js?v=13"></script>
+<script src="assets/js/data.js?v=15"></script>
+<script src="assets/js/core.js?v=15"></script>
+<script src="assets/js/models.js?v=15"></script>
+<script src="assets/js/overview.js?v=15"></script>
+<script src="assets/js/q1.js?v=15"></script>
+<script src="assets/js/q2.js?v=15"></script>
+<script src="assets/js/q3.js?v=15"></script>
+<script src="assets/js/q4.js?v=15"></script>
+<script src="assets/js/q5.js?v=15"></script>
+<script src="assets/js/sim.js?v=15"></script>
+<script src="assets/js/memory.js?v=15"></script>
+<script src="assets/js/burst.js?v=15"></script>
+<script src="assets/js/recs.js?v=15"></script>
+<script src="assets/js/formulas.js?v=15"></script>
+<script src="assets/js/lifecycle.js?v=15"></script>
 </body>
 </html>

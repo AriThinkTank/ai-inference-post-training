@@ -289,5 +289,69 @@
     return { st, rounds, drop, groups, failed, strandedGPU, finStress, hyperHealth, labsFailed, infraFailed, alt };
   }
 
-  root.M = { q1, q2, q3, q4, q5, burst, price, SIM0, simInit, simStep, simRun, simClassify };
+  /* ------------------------------------------------------------------
+     Q6  Memory: the wafer tug-of-war between AI and everything else.
+     Quarterly from Q4 2026 (t = 0) to Q4 2030. Units are indices.
+     ai    yearly growth of HBM bit demand
+     r     HBM trade ratio: wafers per HBM bit relative to DDR5 (Micron: about 3)
+     burst year of an AI correction (0 = none)
+     gm    yearly wafer-capacity growth of Samsung, SK hynix and Micron
+     gc    yearly wafer-capacity growth of Chinese makers before controls
+     ctrl  tightness of tool controls on China (0 to 1)
+     d     yearly growth of ordinary DRAM bit demand
+     k     price sensitivity: how sharply price responds to the demand-supply ratio
+     ban   true if products sold in the US may not contain Chinese memory
+     q     share of world demand that must then use non-Chinese memory
+     ------------------------------------------------------------------ */
+  const MEMHIST = [[-4, 100], [-3, 185], [-2, 296], [-1, 357], [0, 402]]; // contract-price index, Q4 2025 = 100
+  function mem(p) {
+    const Q = 17, out = [];
+    const Wm0 = 0.88, Wc0 = 0.12, H0 = 0.23 * Wm0;
+    let Wm = Wm0, Wc = Wc0;
+    const bm = t => Math.pow(1.15, t / 4), bc = t => 0.75 * Math.pow(1.12, t / 4);
+    const S0 = (Wm0 - H0) * 1 + Wc0 * 0.75;
+    const P0 = 402, price = [];
+    const gcEff = p.gc * (1 - 0.75 * p.ctrl);
+    const bcCap = t => 0.75 * Math.pow(1 + 0.12 * (1 - 0.6 * p.ctrl), t / 4);
+    let hbmIdx = 1, P = P0;
+    const pAt = t => { if (t >= 0) return price[t] || P0; const h = MEMHIST.find(x => x[0] === t); return h ? h[1] : 100; };
+    for (let t = 0; t < Q; t++) {
+      const yr = 2026.75 + t / 4;
+      // AI demand for HBM: grows, and drops 40% in the quarter of a correction
+      if (t > 0) {
+        const burstQ = p.burst ? Math.round((p.burst - 2026.75) * 4) : -1;
+        if (t === burstQ) hbmIdx *= 0.5;
+        else hbmIdx *= Math.pow(1 + (burstQ >= 0 && t > burstQ ? 0.05 : p.ai), 0.25);
+        // capacity: planned growth, plus fabs ordered when prices were high two years earlier
+        const lagP = pAt(t - 8);
+        Wm *= Math.pow(1 + p.gm, 0.25) * (1 + 0.012 * Math.max(0, Math.log(lagP / 200)));
+        Wc *= Math.pow(1 + gcEff, 0.25);
+      }
+      const rEff = 3 + (p.r - 3) * Math.min(1, t / 8); // newer HBM generations need more wafer per bit, phased in by 2028
+      const H = Math.min(0.6 * Wm, H0 * hbmIdx * (rEff / 3) / Math.pow(1.15, t / 4)); // HBM wafers; bit gains apply to HBM too
+      const Sm = (Wm - H) * bm(t), Sc = Wc * bcCap(t);
+      const S = Sm + Sc;
+      // ordinary demand grows, and buyers cut memory per device when prices are high
+      const recess = p.burst && yr >= p.burst ? 0.9 : 1; // a correction also dents ordinary demand
+      const D = S0 * recess * Math.pow(1 + p.d, t / 4) * Math.pow(Math.max(30, P) / P0, -0.25);
+      P = P0 * Math.pow(D / S, p.k);
+      let Pt = P, Pu = P;
+      if (p.ban) {
+        const qD = p.q * D, uD = (1 - p.q) * D;
+        if (Sc >= uD) { Pu = P0 * Math.pow(uD / Sc, p.k); Pt = P0 * Math.pow(qD / Sm, p.k); }
+      }
+      price[t] = P;
+      const cost = 100 * Math.pow(0.87, t / 4); // incumbents' cost per bit, index (about 75% margin at the Q4 2026 price)
+      const margin = 1 - cost / Pt;
+      // budget phone: memory 17.5% of build cost at index 100 (2025), scales with price
+      const Mem = 0.175 / 0.825, bom = (1 + Mem * Pt / 100) / (1 + Mem);
+      const memShare = Mem * Pt / 100 / (1 + Mem * Pt / 100);
+      const retail = 1 + 0.4 * (bom - 1);
+      const vol = 100 * Math.pow(retail, -2.5);
+      out.push({ t, yr, H, Wm, Wc, h: H / Wm, Sm, Sc, S, D, P, Pt, Pu, cnShare: Sc / S, margin, bom, memShare, retail, vol, hbmIdx });
+    }
+    return out;
+  }
+
+  root.M = { q1, q2, q3, q4, q5, mem, MEMHIST, burst, price, SIM0, simInit, simStep, simRun, simClassify };
 })(typeof window !== "undefined" ? window : globalThis);

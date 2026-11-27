@@ -24,6 +24,8 @@
     const Q5D = { E: 16e6, tin: 1500, tout: 4000, pin: 4, pout: 20, A: 24000, cA: 20, d: 0.3, rl: 100, N: 32, ep: 2, gpu: 3, mfu: 0.4, C: 490, tput: 2000 };
     const r5 = M.q5(Q5D);
     const r5o = M.q5(Object.assign({}, Q5D, { E: 2e6, tout: 3000, N: 12, gpu: 92 / fx.INR, A: 1, cA: 0, d: 0 }));
+    const MEMD = { ai: 0.45, r: 3, burst: 0, gm: 0.08, gc: 0.25, ctrl: 0.3, d: 0.15, k: 2.5, ban: false, q: 0.7 };
+    const memC = M.mem(MEMD), memB = M.mem(Object.assign({}, MEMD, { burst: 2028 }));
     const vals = {
       "q1.half": num(a.half, 1),
       "q1.R0": usd(a.R0) + " a month",
@@ -40,7 +42,9 @@
       "q4.frz": num(r4f.monthsOk, 0),
       "q5.cost": usd(r5.total / 1e6),
       "q5.ratio": pct(r5.ratio, 1),
-      "q5.open": inr(r5o.openTotal * fx.INR)
+      "q5.open": inr(r5o.openTotal * fx.INR),
+      "mem.h30": pct(memC[16].h),
+      "mem.cut": pct(1 - memB[16].P / memB[0].P)
     };
     $$("[data-v]").forEach(n => { if (vals[n.dataset.v] !== undefined) n.textContent = vals[n.dataset.v]; });
   }
@@ -149,6 +153,22 @@
       };
       tick(); if (!RM) setInterval(tick, 650);
     }
+  })();
+
+
+  /* ---------------- memory mini: a wafer whose HBM slice grows ---------------- */
+  (function miniMem() {
+    const m = $("#mini7"); if (!m) return;
+    const cx = 150, cy = 60, R = 52, cells = [];
+    for (let y = cy - R; y < cy + R; y += 8) for (let x = cx - R; x < cx + R; x += 8) {
+      const dx = x + 4 - cx, dy = y + 4 - cy; if (Math.hypot(dx, dy) > R - 3) continue;
+      cells.push({ a: (Math.atan2(dx, -dy) + 2 * Math.PI) % (2 * Math.PI), el: svg("rect", { x: x + 0.5, y: y + 0.5, width: 7, height: 7, rx: 1, fill: "#7fb0ac" }, m) });
+    }
+    cells.sort((p, q) => p.a - q.a);
+    let f = 0.23, dir = 1;
+    const paint = () => { const nH = Math.round(cells.length * f), nC = Math.round(cells.length * 0.12); cells.forEach((c, i) => c.el.setAttribute("fill", i < nH ? "#b2638a" : i >= cells.length - nC ? "#e08b80" : "#7fb0ac")); };
+    paint();
+    if (!RM) setInterval(() => { f += 0.02 * dir; if (f > 0.42 || f < 0.2) dir *= -1; paint(); }, 220);
   })();
 
   /* ---------------- pipeline diagram ---------------- */

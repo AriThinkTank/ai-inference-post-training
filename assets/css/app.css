@@ -545,3 +545,8 @@ table.data { font-size: 13.5px; }
 .grid.g2:has(> div > .fb) { grid-template-columns: minmax(0, 1fr); }
 .grid.g2:has(> div > .fb) > div:has(> .fb) { max-width: 980px; }
 .fb-eq .ln { white-space: normal; }
+
+/* Memory tab */
+.mem-top { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
+.mem-top svg { width: 100%; max-width: 300px; }
+@media (max-width: 700px) { .mem-top { grid-template-columns: minmax(0, 1fr); } .mem-top svg { margin: 0 auto; } }

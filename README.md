@@ -16,6 +16,9 @@ Research questions:
    would they fall, and what happens if publishers stop releasing?
 5. **Distillation.** What does it cost to copy a frontier model's skills through its API, and why do
    chip export controls not reach it?
+6. **Memory chips.** When AI buys up the world's memory chips, what happens to the phones and cars India
+   makes and buys, and what changes as China's memory makers catch up? Includes a wafer tug-of-war
+   simulation to 2030.
 
 Simulations: a stock-and-flow **cycle simulator** built on the causal loops in Goswami (2026), and
 **After the burst**, a default cascade through the AI financing web followed by the alternatives open
@@ -46,6 +49,7 @@ assets/js/overview.js    Masthead, card visuals, pipeline diagram, numbers quote
 assets/js/q1.js … q5.js  Lab panels for the research questions
 assets/js/formulas.js    Step-by-step formula builders, with the reasoning for every number
 assets/js/lifecycle.js   Hardware and software engines widget; chips, rules, models and money timeline
+assets/js/memory.js      Memory-chip wafer simulation
 assets/js/sim.js         Cycle simulator
 assets/js/burst.js       After-the-burst network simulation
 assets/js/recs.js        Findings-to-recommendations flow, data register, exposure table
